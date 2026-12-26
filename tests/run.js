@@ -1,0 +1,102 @@
+/* Run with: node tests/run.js */
+"use strict";
+var E = require("../js/engine.js");
+var RAW = require("../js/categories.js");
+
+var failures = 0;
+function check(cond, msg) {
+  if (!cond) { failures++; console.error("FAIL:", msg); }
+}
+
+// --- data integrity ---
+var ids = {};
+RAW.forEach(function (raw) {
+  check(!ids[raw.id], "duplicate category id " + raw.id);
+  ids[raw.id] = true;
+  var seen = {};
+  raw.answers.forEach(function (entry) {
+    entry.split("|").forEach(function (alias) {
+      var k = E.norm(alias);
+      check(k.length > 0, raw.id + ": empty alias in '" + entry + "'");
+      if (seen[k] && seen[k] !== entry) check(false, raw.id + ": alias '" + alias + "' in both '" + seen[k] + "' and '" + entry + "'");
+      else if (seen[k] === entry && entry.split("|").filter(function (a) { return E.norm(a) === k; }).length < 2) check(false, raw.id + ": duplicate entry '" + entry + "'");
+      seen[k] = entry;
+    });
+  });
+  Object.keys(raw.traps || {}).forEach(function (t) {
+    t.split("|").forEach(function (alias) {
+      check(!seen[E.norm(alias)], raw.id + ": trap '" + alias + "' is also a valid answer");
+    });
+  });
+});
+
+var CATS = RAW.map(E.prepareCategory);
+var byId = {};
+CATS.forEach(function (c) { byId[c.id] = c; });
+
+// --- matching ---
+function m(id, input) { return E.matchAnswer(byId[id], input); }
+function expectAnswer(id, input, name) {
+  var r = m(id, input);
+  check(r.type === "answer" && r.answer.name === name, id + ": '" + input + "' should match '" + name + "', got " + JSON.stringify(r.type === "answer" ? r.answer.name : r));
+}
+function expectType(id, input, type) {
+  var r = m(id, input);
+  check(r.type === type, id + ": '" + input + "' should be " + type + ", got " + r.type);
+}
+expectAnswer("planets", "  MARS ", "Mars");
+expectAnswer("planets", "jupitor", "Jupiter");
+expectType("planets", "pluto", "trap");
+expectType("planets", "banana", "invalid");
+expectAnswer("europe", "the netherlands", "Netherlands");
+expectAnswer("europe", "UK", "United Kingdom");
+expectType("europe", "Australia", "trap");
+expectAnswer("shakespeare", "romeo & juliet", "Romeo and Juliet");
+expectAnswer("shakespeare", "Tempest", "The Tempest");
+expectAnswer("cocktails", "Piña Colada", "Pina Colada");
+expectAnswer("body-parts", "lungs", "Lung");
+expectAnswer("fruit", "strawberries", "Strawberry");
+expectAnswer("numbers", "7", "7");
+expectAnswer("numbers", "seven", "7");
+expectType("rhymes-cat", "cot", "invalid");
+expectType("rhymes-cat", "cat", "trap");
+expectAnswer("letters", "q", "Q");
+expectType("ball-sports", "badminton", "trap");
+expectAnswer("indices", "S&P 500", "S&P 500");
+expectAnswer("beatles", "ringo", "Ringo Starr");
+
+// --- survival runs: a year of daily runs, 60 rounds deep each ---
+var start = new Date(2026, 11, 26);
+var catUse = {};
+for (var d = 0; d < 365; d++) {
+  var key = E.localDateKey(new Date(start.getTime() + d * 86400000));
+  var run = E.createRun(CATS, key);
+  var prev = null;
+  for (var r = 1; r <= 60; r++) {
+    var s = run.get(r);
+    check(s.round === r, key + ": round numbering");
+    check(s.category.id !== (prev && prev.category.id), key + " r" + r + ": same category twice in a row");
+    check(s.master.length === s.masterCount, key + " r" + r + ": master count mismatch");
+    check(s.category.size - s.masterCount >= 2, key + " r" + r + ": fewer than 2 safe answers");
+    check(s.category.size >= E.minPool(r), key + " r" + r + ": pool too small");
+    catUse[s.category.id] = (catUse[s.category.id] || 0) + 1;
+    prev = s;
+  }
+  var again = E.createRun(CATS, key);
+  check(JSON.stringify(run.rounds.slice(0, 30).map(function (x) { return [x.category.id, x.master]; })) ===
+        JSON.stringify(Array.from({ length: 30 }, function (_, i) { var x = again.get(i + 1); return [x.category.id, x.master]; })),
+        key + ": run not deterministic");
+}
+// zap share must rise every round until the cap
+for (var z = 2; z <= 30; z++) check(E.zapFraction(z) >= E.zapFraction(z - 1), "zap fraction should never drop");
+check(E.zapFraction(1) < 0.1 && E.zapFraction(40) <= 0.85, "zap fraction range");
+check(E.puzzleNumber("2026-12-26") === 1, "puzzle #1 date");
+check(E.puzzleNumber("2027-01-01") === 7, "puzzle #7 date");
+
+console.log(CATS.length + " categories, " + CATS.reduce(function (a, c) { return a + c.size; }, 0) + " answers");
+console.log("ZAP share by round:", [1, 5, 10, 15, 20, 25, 30].map(function (r) { return "r" + r + "=" + Math.round(100 * E.zapFraction(r)) + "%"; }).join(" "));
+var unused = CATS.filter(function (c) { return !catUse[c.id]; }).map(function (c) { return c.id; });
+if (unused.length) console.log("Never used in a year of runs:", unused.join(", "));
+
+if (failures) { console.error("\n" + failures + " failure(s)"); process.exit(1); }
+console.log("All tests passed.");

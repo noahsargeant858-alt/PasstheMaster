@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PassTheMaster</title>
+  <meta name="description" content="A pixel-art survival word game. Name anything in the category, but say one of the wizard's ZAP answers and you get fried.">
+  <meta name="theme-color" content="#140a2b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧙</text></svg>">
+  <link rel="preload" href="fonts/PressStart2P.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="px-btn icon" id="btn-menu" aria-label="Menu">≡</button>
+      <div class="brand">
+        <h1><span class="b1">PASS</span><span class="b2">THE</span><span class="b3">MASTER</span></h1>
+        <div class="puzzle-no" id="puzzle-no"></div>
+      </div>
+      <div class="top-right">
+        <button class="px-btn icon" id="btn-sound" aria-label="Toggle sound">♪</button>
+        <button class="px-btn icon" id="btn-stats" aria-label="Statistics">▤</button>
+      </div>
+    </header>
+
+    <!-- The scene: an endless corridor. The hero keeps running, the wizard keeps pace. -->
+    <section class="scene" id="scene" aria-hidden="true">
+      <div class="wall" id="wall"></div>
+      <div class="hud"><div>ROUND <b id="hud-round">1</b></div><div class="best">BEST <b id="hud-best">0</b></div></div>
+      <div class="floor"><ol class="strip" id="strip"></ol></div>
+      <div class="cloud" id="cloud"></div>
+      <div class="master" id="master"></div>
+      <div class="bubble" id="bubble">...</div>
+      <div class="hero" id="hero"></div>
+      <svg class="bolt" id="bolt"></svg>
+    </section>
+
+    <main id="screen" class="screen"></main>
+
+    <footer class="foot">NEW DAILY RUN EVERY MIDNIGHT</footer>
+  </div>
+
+  <canvas id="fx" class="fx"></canvas>
+  <div class="flash" id="flash"></div>
+  <div class="banner" id="banner"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card px-box" role="dialog" aria-modal="true">
+      <button class="px-btn icon modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
