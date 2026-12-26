@@ -362,3 +362,10 @@ button, input { font: inherit; color: inherit; }
 .timer.low .timer-track i { background: var(--red); animation: lowpulse .5s steps(2) infinite; }
 .timer.low .timer-num { color: var(--red); animation: bump .5s steps(4) infinite; display: inline-block; }
 @keyframes lowpulse { 50% { background: #ffd0d5; } }
+
+/* ---------- did you mean ---------- */
+.feedback.suggest { color: var(--ink); }
+.feedback.suggest b { color: var(--gold); }
+.suggest-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.px-btn.small { font-size: 10px; padding: 10px 12px; min-height: 40px; }
+.px-btn.ghost { background: var(--panel2); color: var(--ink); box-shadow: inset 0 0 0 var(--px) var(--black), inset var(--px) var(--px) 0 #6a4bc0; }

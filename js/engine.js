@@ -95,6 +95,8 @@
       prompt: raw.prompt,
       emoji: raw.emoji || "❓",
       exact: !!raw.exact,
+      closed: !!raw.closed,
+      day: raw.day || null,
       answers: answers,
       lookup: lookup,
       traps: traps,
@@ -102,37 +104,48 @@
     };
   }
 
-  // Returns {type:"answer", answer} | {type:"trap", message} | {type:"invalid"}
+  // Returns {type:"answer", answer} | {type:"suggest", answer} | {type:"trap", message} | {type:"invalid"}.
+  // Exact names, aliases and plurals count straight away. Anything merely CLOSE to a listed answer
+  // comes back as a suggestion ("Did you mean...?") for the player to confirm, never a silent fix.
   function matchAnswer(cat, input) {
     var k = norm(input);
     if (!k) return { type: "invalid" };
     if (cat.traps[k]) return { type: "trap", message: cat.traps[k] };
     if (cat.lookup[k]) return { type: "answer", answer: cat.lookup[k] };
-    if (!cat.exact) {
-      // plurals: "lungs" -> "lung", "tomatoes" -> "tomato", "olive" -> "olives"
-      var variants = [];
-      if (k.length > 3 && /s$/.test(k)) variants.push(k.slice(0, -1));
-      if (k.length > 4 && /es$/.test(k)) variants.push(k.slice(0, -2));
-      if (k.length > 4 && /ies$/.test(k)) variants.push(k.slice(0, -3) + "y");
-      variants.push(k + "s");
-      for (var v = 0; v < variants.length; v++) {
-        if (cat.traps[variants[v]]) return { type: "trap", message: cat.traps[variants[v]] };
-        if (cat.lookup[variants[v]]) return { type: "answer", answer: cat.lookup[variants[v]] };
-      }
-      // typo tolerance — strict, so "Australia" never sneaks in as "Austria"
-      var maxDist = k.length >= 10 ? 2 : k.length >= 5 ? 1 : 0;
-      if (maxDist > 0) {
-        var best = null, bestD = Infinity, tie = false;
-        Object.keys(cat.lookup).forEach(function (key) {
-          if (Math.abs(key.length - k.length) > maxDist) return;
-          var d = levenshtein(k, key);
-          if (d < bestD) { bestD = d; best = cat.lookup[key]; tie = false; }
-          else if (d === bestD && cat.lookup[key] !== best) tie = true;
-        });
-        if (best && bestD <= maxDist && !tie) return { type: "answer", answer: best, fuzzy: true };
-      }
+    if (cat.exact) return { type: "invalid" };
+    // plurals: "lungs" -> "lung", "tomatoes" -> "tomato", "olive" -> "olives"
+    var variants = [];
+    if (k.length > 3 && /s$/.test(k)) variants.push(k.slice(0, -1));
+    if (k.length > 4 && /es$/.test(k)) variants.push(k.slice(0, -2));
+    if (k.length > 4 && /ies$/.test(k)) variants.push(k.slice(0, -3) + "y");
+    variants.push(k + "s");
+    for (var v = 0; v < variants.length; v++) {
+      if (cat.traps[variants[v]]) return { type: "trap", message: cat.traps[variants[v]] };
+      if (cat.lookup[variants[v]]) return { type: "answer", answer: cat.lookup[variants[v]] };
     }
-    return { type: "invalid" };
+    var s = suggest(cat, k);
+    return s ? { type: "suggest", answer: s } : { type: "invalid" };
+  }
+
+  // The closest listed answer to a normalised input, or null. Catches typos ("jupitor"),
+  // and half-names ("lennon" -> John Lennon, "kanagawa" -> The Great Wave off Kanagawa).
+  function suggest(cat, k) {
+    var maxDist = k.length >= 12 ? 3 : k.length >= 7 ? 2 : k.length >= 4 ? 1 : 0;
+    var best = null, bestD = Infinity;
+    Object.keys(cat.lookup).forEach(function (key) {
+      if (Math.abs(key.length - k.length) > maxDist) return;
+      var d = levenshtein(k, key);
+      if (d < bestD) { bestD = d; best = cat.lookup[key]; }
+    });
+    if (best && bestD <= maxDist) return best;
+    if (k.length >= 4) {
+      var hits = [];
+      Object.keys(cat.lookup).forEach(function (key) {
+        if (key.length > k.length && (key.indexOf(k) === 0 || key.slice(-k.length) === k) && hits.indexOf(cat.lookup[key]) === -1) hits.push(cat.lookup[key]);
+      });
+      if (hits.length === 1) return hits[0];
+    }
+    return null;
   }
 
   // ---------- the Master ----------
@@ -183,7 +196,7 @@
     opts = opts || {};
     var rng = mulberry32(hashString("passthemaster:" + seedStr));
     var byId = {};
-    categories.forEach(function (c) { byId[c.id] = c; });
+    (opts.all || categories).forEach(function (c) { byId[c.id] = c; });
     var seq = opts.sequence || null, seqPos = opts.start || 0, pending = [];
     var deck = [], rounds = [], recent = [];
     var recentMax = Math.max(1, Math.min(20, Math.floor(categories.length / 2)));
@@ -222,11 +235,28 @@
     };
   }
 
+  // Prompts released by a date: evergreen ones plus any whose day has come.
+  function released(categories, dateKey) {
+    return categories.filter(function (c) { return !c.day || c.day <= dateKey; });
+  }
+
+  // Daily Run: that day's fresh prompts open the run (in list order), then the evergreen sequence.
+  // Fresh prompts from earlier days live on in Survival, so daily runs keep a stable evergreen backbone.
   function createDailyRun(categories, dateKey, opts) {
     opts = opts || {};
-    opts.sequence = dailySequence(categories);
-    opts.start = (puzzleNumber(dateKey) - 1) * DAILY_STRIDE;
-    return createRun(categories, dateKey, opts);
+    var evergreen = categories.filter(function (c) { return !c.day; });
+    var fresh = categories.filter(function (c) { return c.day === dateKey; });
+    var base = dailySequence(evergreen), start = (puzzleNumber(dateKey) - 1) * DAILY_STRIDE;
+    opts.sequence = function (pos) { return pos - start < fresh.length ? fresh[pos - start] : base(pos - fresh.length); };
+    opts.start = start;
+    opts.all = categories;
+    return createRun(evergreen.concat(fresh), dateKey, opts);
+  }
+
+  function createSurvivalRun(categories, seedStr, dateKey, opts) {
+    opts = opts || {};
+    opts.all = categories;
+    return createRun(released(categories, dateKey), seedStr, opts);
   }
 
   // ---------- dates ----------
@@ -256,6 +286,9 @@
     masterPick: masterPick,
     createRun: createRun,
     createDailyRun: createDailyRun,
+    createSurvivalRun: createSurvivalRun,
+    released: released,
+    suggest: suggest,
     timeLimit: timeLimit,
     hashString: hashString,
     mulberry32: mulberry32,

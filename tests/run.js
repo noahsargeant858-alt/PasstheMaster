@@ -34,6 +34,21 @@ var CATS = RAW.map(E.prepareCategory);
 var byId = {};
 CATS.forEach(function (c) { byId[c.id] = c; });
 
+// --- prompt rules ---
+RAW.forEach(function (raw) {
+  check(raw.closed || raw.answers.length >= 20, raw.id + ": open prompts need at least 20 wizard answers");
+  check(raw.closed || raw.answers.length <= 40, raw.id + ": open prompts list only the wizard's obvious answers (max 40)");
+  check(!raw.day || /^\d{4}-\d{2}-\d{2}$/.test(raw.day), raw.id + ": bad day");
+});
+// a prompt pinned to a day opens that day's Daily Run, and isn't in Survival before then
+var pinned = RAW.filter(function (c) { return c.day; });
+pinned.forEach(function (raw) {
+  var dr = E.createDailyRun(CATS, raw.day), found = false;
+  for (var i = 1; i <= 12; i++) if (dr.get(i).category.id === raw.id) found = true;
+  check(found, raw.id + ": should open the Daily Run on " + raw.day);
+  check(E.released(CATS, "2026-01-01").every(function (c) { return c.id !== raw.id; }), raw.id + ": released too early");
+});
+
 // --- matching ---
 function m(id, input) { return E.matchAnswer(byId[id], input); }
 function expectAnswer(id, input, name) {
@@ -45,7 +60,16 @@ function expectType(id, input, type) {
   check(r.type === type, id + ": '" + input + "' should be " + type + ", got " + r.type);
 }
 expectAnswer("planets", "  MARS ", "Mars");
-expectAnswer("planets", "jupitor", "Jupiter");
+// close-but-not-quite comes back as a suggestion, never a silent fix
+function expectSuggest(id, input, name) {
+  var r = m(id, input);
+  check(r.type === "suggest" && r.answer.name === name, id + ": '" + input + "' should suggest '" + name + "', got " + JSON.stringify(r.type === "suggest" || r.type === "answer" ? r.type + ":" + r.answer.name : r.type));
+}
+expectSuggest("planets", "jupitor", "Jupiter");
+expectSuggest("scousers", "lennon", "John Lennon");
+expectSuggest("famous-paintings", "mona lsia", "Mona Lisa");
+expectType("rhymes-day", "dya", "invalid"); // exact prompts never suggest
+expectType("europe", "Austrailia", "invalid");
 expectType("planets", "pluto", "trap");
 expectType("planets", "banana", "invalid");
 expectAnswer("europe", "the netherlands", "Netherlands");
@@ -54,7 +78,7 @@ expectType("europe", "Australia", "trap");
 expectAnswer("shakespeare", "romeo & juliet", "Romeo and Juliet");
 expectAnswer("shakespeare", "Tempest", "The Tempest");
 expectAnswer("cocktails", "Piña Colada", "Pina Colada");
-expectAnswer("body-parts", "lungs", "Lung");
+expectAnswer("body-parts", "eyes", "Eye");
 expectAnswer("fruit", "strawberries", "Strawberry");
 expectAnswer("numbers", "7", "7");
 expectAnswer("numbers", "seven", "7");
@@ -92,7 +116,7 @@ for (var z = 2; z <= 30; z++) check(E.zapFraction(z) >= E.zapFraction(z - 1), "z
 check(E.zapFraction(1) < 0.1 && E.zapFraction(40) <= 0.85, "zap fraction range");
 // endless survival runs (random seeds) also hold up deep into a run
 for (var t = 0; t < 50; t++) {
-  var sr = E.createRun(CATS, "survival-test-" + t);
+  var sr = E.createSurvivalRun(CATS, "survival-test-" + t, "2027-06-01");
   for (var q = 1; q <= 80; q++) { var x = sr.get(q); check(x.category.size - x.masterCount >= 2, "survival r" + q + ": too few safe answers"); }
 }
 // daily runs stay fresh: the first 8 rounds rarely repeat yesterday's categories
