@@ -499,7 +499,8 @@
   }
   function shareText() {
     var head = G.mode === "daily" ? "PassTheMaster Daily #" + E.puzzleNumber(G.dateKey) : "PassTheMaster Endless Survival";
-    return head + " 🧙⚡\nSurvived " + survived() + " round" + (survived() === 1 ? "" : "s") + "\n" + squares() + "\n" + location.href.split("#")[0];
+    var url = /^https?:$/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.hostname) ? "\n" + location.href.split("#")[0] : "";
+    return head + " 🧙⚡\nSurvived " + survived() + " round" + (survived() === 1 ? "" : "s") + "\n" + squares() + url;
   }
 
   var countdownTimer = null;
@@ -561,9 +562,20 @@
   }
   function share() {
     var text = shareText();
-    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ text: text }).catch(function () {}); return; }
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast("COPIED TO CLIPBOARD!"); }, function () { prompt("Copy your result:", text); });
-    else prompt("Copy your result:", text);
+    var fallback = function () {
+      openModal('<h2>SHARE YOUR RUN</h2><textarea class="px-input" id="share-text" rows="5" readonly style="font-size:20px;resize:none">' + esc(text) + "</textarea>" +
+        '<div class="next-row"><button class="px-btn green" id="share-copy">COPY</button></div>');
+      var ta = $("#share-text");
+      $("#share-copy").onclick = function () {
+        ta.select();
+        var done = function () { toast("COPIED!"); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { try { document.execCommand("copy"); done(); } catch (e) { toast("SELECT + COPY IT"); } });
+        else { try { document.execCommand("copy"); done(); } catch (e) { toast("SELECT + COPY IT"); } }
+      };
+    };
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ text: text }).catch(fallback); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast("COPIED TO CLIPBOARD!"); }, fallback);
+    else fallback();
   }
 
   // ====================== modals ======================
