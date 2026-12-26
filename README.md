@@ -14,9 +14,17 @@ It never ends, but every round a bigger share of the answers are ZAPs:
 
 The wizard favours the obvious answers, so think weird.
 
+**Beat the clock.** You get 30 seconds in round 1, a second less each round, never under 10. Run out and you're zapped.
+The clock runs on timestamps, so refreshing or wandering off to Google doesn't pause it.
+
+**The spellbook.** When the game runs as a claude.ai artifact, answers that aren't on the wizard's list
+get judged by Claude. If your answer genuinely fits, it counts, and since it wasn't one of the wizard's
+picks, it's safe. Elsewhere (e.g. GitHub Pages) only the built-in answer lists are used.
+
 ## Modes
 
-- **Daily Run**: the same rounds for everyone that day, one attempt. Share your score.
+- **Daily Run**: the same rounds for everyone that day, one attempt. Share your score. Days walk through
+  one long shuffled sequence of categories, so today's early rounds almost never repeat yesterday's.
 - **Endless Survival**: random rounds, unlimited runs, chase your high score.
 
 ## Playing it
@@ -36,7 +44,7 @@ Works on GitHub Pages as-is.
 | `index.html` | The page |
 | `css/style.css` | The pixel-art theme, scene and animations |
 | `js/engine.js` | Pure game logic: answer matching, seeded runs, ZAP picks |
-| `js/categories.js` | All categories and accepted answers (62 categories, ~2,900 answers) |
+| `js/categories.js` | All categories and accepted answers (89 categories, ~4,400 answers) |
 | `js/sprites.js` | Wizard / hero / skeleton pixel maps (**generated**) |
 | `js/game.js` | UI, animation, chiptune sound effects, saving |
 | `tools/sprites.py` | Draws the sprites. Edit this, then run `python3 tools/sprites.py` |

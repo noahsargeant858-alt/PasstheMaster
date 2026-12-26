@@ -70,7 +70,7 @@ var start = new Date(2026, 11, 26);
 var catUse = {};
 for (var d = 0; d < 365; d++) {
   var key = E.localDateKey(new Date(start.getTime() + d * 86400000));
-  var run = E.createRun(CATS, key);
+  var run = E.createDailyRun(CATS, key);
   var prev = null;
   for (var r = 1; r <= 60; r++) {
     var s = run.get(r);
@@ -82,7 +82,7 @@ for (var d = 0; d < 365; d++) {
     catUse[s.category.id] = (catUse[s.category.id] || 0) + 1;
     prev = s;
   }
-  var again = E.createRun(CATS, key);
+  var again = E.createDailyRun(CATS, key);
   check(JSON.stringify(run.rounds.slice(0, 30).map(function (x) { return [x.category.id, x.master]; })) ===
         JSON.stringify(Array.from({ length: 30 }, function (_, i) { var x = again.get(i + 1); return [x.category.id, x.master]; })),
         key + ": run not deterministic");
@@ -90,6 +90,27 @@ for (var d = 0; d < 365; d++) {
 // zap share must rise every round until the cap
 for (var z = 2; z <= 30; z++) check(E.zapFraction(z) >= E.zapFraction(z - 1), "zap fraction should never drop");
 check(E.zapFraction(1) < 0.1 && E.zapFraction(40) <= 0.85, "zap fraction range");
+// endless survival runs (random seeds) also hold up deep into a run
+for (var t = 0; t < 50; t++) {
+  var sr = E.createRun(CATS, "survival-test-" + t);
+  for (var q = 1; q <= 80; q++) { var x = sr.get(q); check(x.category.size - x.masterCount >= 2, "survival r" + q + ": too few safe answers"); }
+}
+// daily runs stay fresh: the first 8 rounds rarely repeat yesterday's categories
+var prevIds = null, overlap = 0;
+for (var dd = 0; dd < 120; dd++) {
+  var k2 = E.localDateKey(new Date(start.getTime() + dd * 86400000)), dr = E.createDailyRun(CATS, k2);
+  var ids = [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return dr.get(i).category.id; });
+  if (prevIds) overlap += ids.filter(function (id) { return prevIds.indexOf(id) !== -1; }).length;
+  prevIds = ids;
+}
+check(overlap / 119 < 0.75, "daily runs repeat yesterday's categories too often (" + (overlap / 119).toFixed(2) + ")");
+// restoring a saved run keeps the categories it was played with, even if the list changed
+var orig = E.createDailyRun(CATS, "2027-03-01"), played = [1, 2, 3].map(function (i) { return orig.get(i).category.id; });
+var restored = E.createDailyRun(CATS.slice().reverse(), "2027-03-01", { prefix: played });
+check([1, 2, 3].every(function (i) { return restored.get(i).category.id === played[i - 1]; }), "prefix restore");
+// the clock gets shorter, but never silly
+check(E.timeLimit(1) === 30 && E.timeLimit(10) === 21 && E.timeLimit(50) === 10, "time limits");
+console.log("Daily overlap with yesterday (first 8 rounds): " + (overlap / 119).toFixed(2) + " categories/day");
 check(E.puzzleNumber("2026-12-26") === 1, "puzzle #1 date");
 check(E.puzzleNumber("2027-01-01") === 7, "puzzle #7 date");
 

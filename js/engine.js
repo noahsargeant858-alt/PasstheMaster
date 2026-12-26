@@ -13,6 +13,8 @@
   }
   // Small categories only show up early, while the zap share is low.
   function minPool(round) { return Math.min(20, 3 + round); }
+  // Seconds you get to answer: 30s in round 1, one second less each round, never under 10s.
+  function timeLimit(round) { return Math.max(10, 31 - round); }
 
   // ---------- seeded randomness ----------
   function hashString(str) {
@@ -151,30 +153,66 @@
     return keyed.slice(0, count).map(function (x) { return x.a.idx; }).sort(function (x, y) { return x - y; });
   }
 
-  // An endless, deterministic run: the same seed always gives the same rounds.
-  function createRun(categories, seedStr) {
-    var rng = mulberry32(hashString("passthemaster:" + seedStr));
-    var deck = [], rounds = [], lastId = null;
-    function refill() {
-      deck = categories.slice();
-      for (var i = deck.length - 1; i > 0; i--) {
-        var j = Math.floor(rng() * (i + 1));
-        var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
-      }
+  function shuffled(list, rng) {
+    var out = list.slice();
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = out[i]; out[i] = out[j]; out[j] = t;
     }
-    function next() {
-      var round = rounds.length + 1, need = minPool(round), pos = -1;
-      for (var attempt = 0; attempt < 2 && pos === -1; attempt++) {
-        if (attempt === 1 || !deck.length) refill();
-        for (var c = 0; c < deck.length; c++) {
-          if (deck[c].size >= need && deck[c].id !== lastId) { pos = c; break; }
+    return out;
+  }
+
+  // One long shared sequence of categories for the Daily Run: day N starts DAILY_STRIDE
+  // places after day N-1, so the early rounds (the ones everyone plays) stay fresh day to day.
+  var DAILY_STRIDE = 10;
+  function dailySequence(categories) {
+    var sorted = categories.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+    var cycles = {};
+    return function (pos) {
+      var n = sorted.length, c = Math.floor(pos / n);
+      if (!cycles[c]) cycles[c] = shuffled(sorted, mulberry32(hashString("passthemaster:daily-cycle:" + c)));
+      return cycles[c][pos % n];
+    };
+  }
+
+  // An endless, deterministic run: the same seed always gives the same rounds.
+  // opts.sequence/opts.start: draw categories from a shared sequence (Daily Run).
+  // opts.prefix: category ids the first rounds must use (to restore a saved run
+  // even if the category list changed since).
+  function createRun(categories, seedStr, opts) {
+    opts = opts || {};
+    var rng = mulberry32(hashString("passthemaster:" + seedStr));
+    var byId = {};
+    categories.forEach(function (c) { byId[c.id] = c; });
+    var seq = opts.sequence || null, seqPos = opts.start || 0, pending = [];
+    var deck = [], rounds = [], recent = [];
+    var recentMax = Math.max(1, Math.min(20, Math.floor(categories.length / 2)));
+
+    function ok(c, need, strict) { return c.size >= need && (!strict || recent.indexOf(c.id) === -1); }
+    function pick(need) {
+      for (var strict = 1; strict >= 0; strict--) {
+        if (seq) {
+          for (var i = 0; i < pending.length; i++) if (ok(pending[i], need, strict)) return pending.splice(i, 1)[0];
+          for (var g = 0; g < categories.length * 2; g++) {
+            var c = seq(seqPos++);
+            if (ok(c, need, strict)) return c;
+            pending.push(c);
+          }
+        } else {
+          for (var attempt = 0; attempt < 2; attempt++) {
+            if (attempt === 1 || !deck.length) deck = shuffled(categories, rng);
+            for (var k = 0; k < deck.length; k++) if (ok(deck[k], need, strict)) return deck.splice(k, 1)[0];
+          }
         }
       }
-      if (pos === -1) throw new Error("No category big enough for round " + round);
-      var cat = deck.splice(pos, 1)[0];
-      lastId = cat.id;
+      throw new Error("No category big enough for round " + (rounds.length + 1));
+    }
+    function next() {
+      var round = rounds.length + 1, forced = opts.prefix && opts.prefix[round - 1];
+      var cat = forced && byId[forced] ? byId[forced] : pick(minPool(round));
+      recent.push(cat.id); if (recent.length > recentMax) recent.shift();
       var count = masterCount(round, cat.size);
-      var r = { round: round, category: cat, masterCount: count, master: masterPick(cat, count, rng) };
+      var r = { round: round, category: cat, masterCount: count, master: masterPick(cat, count, rng), seconds: timeLimit(round) };
       rounds.push(r);
       return r;
     }
@@ -182,6 +220,13 @@
       rounds: rounds,
       get: function (round) { while (rounds.length < round) next(); return rounds[round - 1]; }
     };
+  }
+
+  function createDailyRun(categories, dateKey, opts) {
+    opts = opts || {};
+    opts.sequence = dailySequence(categories);
+    opts.start = (puzzleNumber(dateKey) - 1) * DAILY_STRIDE;
+    return createRun(categories, dateKey, opts);
   }
 
   // ---------- dates ----------
@@ -210,6 +255,8 @@
     masterCount: masterCount,
     masterPick: masterPick,
     createRun: createRun,
+    createDailyRun: createDailyRun,
+    timeLimit: timeLimit,
     hashString: hashString,
     mulberry32: mulberry32,
     localDateKey: localDateKey,

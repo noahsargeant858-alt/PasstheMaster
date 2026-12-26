@@ -815,6 +815,366 @@
       ],
       traps: { "Old Trafford|Etihad": "Wrong end of the M62. The Master is personally offended.", "Blackpool Tower": "Different town. The Master has been. It was windy." }
     }
+    ,
+    {
+      id: "monopoly", emoji: "🎩", prompt: "Name a property or square on the UK Monopoly board",
+      answers: [
+        "Mayfair", "Park Lane", "Old Kent Road", "Go", "Jail|Just Visiting", "Free Parking", "Go to Jail", "Kings Cross Station|Kings Cross",
+        "Oxford Street", "Bond Street", "Regent Street", "Trafalgar Square", "Leicester Square", "Piccadilly", "Whitechapel Road|Whitechapel",
+        "Liverpool Street Station|Liverpool Street", "Fleet Street", "Strand|The Strand", "Pall Mall", "Whitehall", "Euston Road",
+        "The Angel Islington|Angel Islington|The Angel", "Pentonville Road", "Coventry Street", "Northumberland Avenue", "Bow Street",
+        "Marlborough Street", "Vine Street", "Marylebone Station|Marylebone", "Fenchurch Street Station|Fenchurch Street",
+        "Electric Company", "Water Works|Waterworks", "Chance", "Community Chest", "Income Tax", "Super Tax"
+      ],
+      traps: { "Boardwalk|Park Place|Baltic Avenue": "That's the American board. The Master plays the proper one." }
+    },
+    {
+      id: "tube-lines", emoji: "🚇", prompt: "Name a London Underground line",
+      answers: [
+        "Central", "Northern", "Piccadilly", "Victoria", "Jubilee", "District", "Circle", "Bakerloo", "Metropolitan",
+        "Hammersmith and City|Hammersmith", "Waterloo and City", "Elizabeth|Elizabeth line|Crossrail"
+      ],
+      traps: { "Overground|DLR|Docklands Light Railway": "Not technically the Underground. The Master is a pedant AND a trainspotter." }
+    },
+    {
+      id: "greek-letters", emoji: "Ω", prompt: "Name a letter of the Greek alphabet",
+      answers: [
+        "Alpha", "Beta", "Omega", "Delta", "Pi", "Gamma", "Sigma", "Theta", "Lambda", "Epsilon", "Zeta", "Mu", "Phi", "Psi",
+        "Chi", "Kappa", "Tau", "Rho", "Eta", "Iota", "Nu", "Xi", "Omicron", "Upsilon"
+      ],
+      exact: true
+    },
+    {
+      id: "taylor-swift", emoji: "🎤", prompt: "Name a Taylor Swift studio album",
+      answers: [
+        "1989", "Folklore", "Red", "Reputation", "Midnights", "Lover", "Fearless", "The Tortured Poets Department|TTPD|Tortured Poets Department",
+        "Speak Now", "Evermore", "Taylor Swift|Debut", "The Life of a Showgirl|Life of a Showgirl"
+      ],
+      traps: { "Shake It Off|Love Story|Anti-Hero|Cruel Summer": "That's a song, not an album. Swifties are typing angrily." }
+    },
+    {
+      id: "pixar", emoji: "🧸", prompt: "Name a Pixar film",
+      answers: [
+        "Toy Story", "Finding Nemo", "Up", "Monsters Inc|Monsters, Inc", "The Incredibles|Incredibles", "Cars", "Inside Out",
+        "Coco", "Ratatouille", "WALL-E|Wall E", "Toy Story 2", "Toy Story 3", "Toy Story 4", "Brave", "Finding Dory",
+        "Monsters University", "Incredibles 2", "Inside Out 2", "A Bugs Life", "Cars 2", "Cars 3", "Soul", "Luca", "Turning Red",
+        "Onward", "The Good Dinosaur|Good Dinosaur", "Elemental", "Lightyear", "Elio"
+      ],
+      traps: { "Frozen|Moana|Encanto|Shrek|The Lion King|Tangled|Zootopia|Zootropolis": "Not Pixar. The desk lamp is disappointed in you." }
+    },
+    {
+      id: "superheroes", emoji: "🦸", prompt: "Name a superhero",
+      answers: [
+        "Spider-Man|Spiderman", "Batman", "Superman", "Iron Man", "Wonder Woman", "Captain America", "Thor", "Hulk|The Hulk",
+        "Black Panther", "Wolverine", "The Flash|Flash", "Aquaman", "Black Widow", "Captain Marvel", "Deadpool", "Doctor Strange",
+        "Green Lantern", "Ant-Man|Antman", "Hawkeye", "Daredevil", "Scarlet Witch|Wanda", "Vision", "Robin", "Supergirl", "Cyborg",
+        "Shazam", "Green Arrow", "Storm", "Cyclops", "Jean Grey", "Rogue", "Gambit", "Silver Surfer", "Moon Knight", "Ms Marvel",
+        "She-Hulk", "Star-Lord|Starlord", "Groot", "Rocket|Rocket Raccoon", "Gamora", "Nightwing", "Batgirl", "Martian Manhunter",
+        "Blue Beetle", "Falcon", "Wasp", "Mister Fantastic|Mr Fantastic", "Invisible Woman", "Human Torch", "The Thing",
+        "Professor X", "Beast", "Iceman", "Nightcrawler", "Colossus", "Blade", "Ghost Rider", "Luke Cage", "Iron Fist",
+        "Jessica Jones", "Hellboy", "Black Canary", "Zatanna", "Starfire", "Raven", "Beast Boy", "Winter Soldier|Bucky",
+        "War Machine", "Shang-Chi", "Captain Britain", "Squirrel Girl"
+      ],
+      traps: { "Joker|Thanos|Loki|Lex Luthor|Magneto|Venom": "That's a villain. The Master relates, but no." }
+    },
+    {
+      id: "friends", emoji: "☕", prompt: "Name a character from Friends",
+      answers: [
+        "Rachel|Rachel Green", "Ross|Ross Geller", "Joey|Joey Tribbiani", "Chandler|Chandler Bing", "Monica|Monica Geller",
+        "Phoebe|Phoebe Buffay", "Gunther", "Janice", "Mike|Mike Hannigan", "Ursula", "Carol", "Susan", "Emily", "Richard",
+        "Ben", "Emma", "Jack Geller", "Judy Geller", "Frank Jr|Frank Buffay", "Tag", "Paolo", "Mr Heckles|Heckles",
+        "Ugly Naked Guy", "Estelle", "Julie", "Kathy", "Charlie", "Barry", "Mindy", "Marcel", "Erica", "Mona", "Joshua",
+        "Pete", "David", "Eddie", "Treeger|Mr Treeger", "Amy", "Jill", "Gavin", "Rachel's dad|Dr Green"
+      ]
+    },
+    {
+      id: "scientists", emoji: "🔬", prompt: "Name a famous scientist",
+      answers: [
+        "Albert Einstein|Einstein", "Isaac Newton|Newton", "Charles Darwin|Darwin", "Marie Curie|Curie", "Stephen Hawking|Hawking",
+        "Galileo|Galileo Galilei", "Nikola Tesla|Tesla", "Thomas Edison|Edison", "Michael Faraday|Faraday", "Louis Pasteur|Pasteur",
+        "Niels Bohr|Bohr", "Richard Feynman|Feynman", "Nicolaus Copernicus|Copernicus", "Johannes Kepler|Kepler", "Gregor Mendel|Mendel",
+        "Rosalind Franklin", "Alan Turing|Turing", "Archimedes", "Ada Lovelace|Lovelace", "Edwin Hubble|Hubble", "Carl Sagan|Sagan",
+        "Robert Oppenheimer|Oppenheimer", "Max Planck|Planck", "Werner Heisenberg|Heisenberg", "Erwin Schrodinger|Schrodinger",
+        "Paul Dirac|Dirac", "James Clerk Maxwell|Maxwell", "Ernest Rutherford|Rutherford", "John Dalton|Dalton",
+        "Antoine Lavoisier|Lavoisier", "Dmitri Mendeleev|Mendeleev", "Carl Linnaeus|Linnaeus", "Robert Hooke|Hooke",
+        "Robert Boyle|Boyle", "Alexander Fleming|Fleming", "Edward Jenner|Jenner", "Francis Crick|Crick", "James Watson",
+        "Jane Goodall|Goodall", "Peter Higgs|Higgs", "Enrico Fermi|Fermi", "Alfred Nobel|Nobel", "Alessandro Volta|Volta",
+        "Andre-Marie Ampere|Ampere", "Lord Kelvin|Kelvin", "James Joule|Joule", "William Herschel|Herschel", "Edmond Halley|Halley",
+        "Tycho Brahe|Brahe", "Hippocrates", "Carl Friedrich Gauss|Gauss", "Leonhard Euler|Euler", "Emmy Noether|Noether",
+        "Lise Meitner|Meitner", "Dorothy Hodgkin|Hodgkin", "Jonas Salk|Salk", "Joseph Lister|Lister", "Robert Koch|Koch",
+        "Antonie van Leeuwenhoek|Leeuwenhoek", "Brian Cox", "Neil deGrasse Tyson|Neil Degrasse Tyson", "Mary Anning|Anning",
+        "Grace Hopper", "Katherine Johnson", "Alexander Graham Bell|Graham Bell", "Guglielmo Marconi|Marconi", "Aristotle",
+        "Pythagoras", "Euclid", "Tim Berners-Lee|Berners-Lee", "Jocelyn Bell Burnell", "David Attenborough|Attenborough"
+      ],
+      traps: { "Bill Nye|Bill Gates|Steve Jobs|Elon Musk": "Famous, yes. Scientist, the Master has notes.", "Frankenstein|Doc Brown|Rick Sanchez": "Fictional. Mad, but fictional." }
+    },
+    {
+      id: "composers", emoji: "🎼", prompt: "Name a classical composer",
+      answers: [
+        "Mozart", "Beethoven", "Bach", "Tchaikovsky", "Chopin", "Vivaldi", "Handel", "Haydn", "Schubert", "Brahms", "Wagner",
+        "Verdi", "Puccini", "Debussy", "Ravel", "Strauss|Johann Strauss|Richard Strauss", "Liszt", "Mendelssohn", "Mahler",
+        "Elgar", "Holst", "Vaughan Williams", "Purcell", "Britten", "Rachmaninoff|Rachmaninov", "Stravinsky", "Prokofiev",
+        "Shostakovich", "Dvorak", "Grieg", "Sibelius", "Rossini", "Bizet", "Saint-Saens", "Satie", "Gershwin", "Bernstein",
+        "Copland", "Philip Glass|Glass", "Einaudi|Ludovico Einaudi", "Paganini", "Schumann", "Berlioz", "Mussorgsky",
+        "Rimsky-Korsakov", "Offenbach", "Delius", "Monteverdi", "Pachelbel", "Telemann", "Gluck", "Bruckner", "Mascagni",
+        "Faure", "Orff", "Barber|Samuel Barber", "Arvo Part", "John Williams", "Hildegard of Bingen|Hildegard", "Clara Schumann"
+      ],
+      traps: { "Andrea Bocelli|Katherine Jenkins|Pavarotti": "Brilliant singer. Didn't write it, though." }
+    },
+    {
+      id: "chocolate", emoji: "🍫", prompt: "Name a chocolate bar",
+      answers: [
+        "Dairy Milk|Cadbury Dairy Milk", "Mars|Mars bar", "Snickers|Marathon", "Twix", "KitKat|Kit Kat", "Galaxy", "Bounty",
+        "Milky Way", "Crunchie", "Flake", "Twirl", "Wispa", "Double Decker", "Boost", "Lion|Lion bar", "Toblerone", "Yorkie",
+        "Aero", "Picnic", "Fudge", "Freddo", "Caramel|Cadbury Caramel", "Starbar", "Topic", "Turkish Delight|Frys Turkish Delight",
+        "Frys Chocolate Cream", "Time Out", "Drifter", "Kinder Bueno|Bueno", "Hersheys|Hershey bar", "Reeses|Reeses Cup",
+        "Milkybar", "Fruit and Nut", "Whole Nut", "Ritter Sport", "Lindt|Lindor", "Tonys Chocolonely|Tonys", "Green and Blacks",
+        "Butterfinger", "Baby Ruth", "3 Musketeers|Three Musketeers", "Almond Joy", "Mounds", "Payday", "Crunch|Nestle Crunch",
+        "Daim", "Ripple", "Fuse", "Moro", "Wonka|Wonka bar", "Dream", "Marble", "Biscuit Boost", "Galaxy Caramel", "Kinder|Kinder Chocolate",
+        "Mint Crisp", "Peppermint Aero", "Tiffin", "Chomp", "Curly Wurly", "Fry's Peppermint Cream"
+      ],
+      traps: { "Ferrero Rocher|Maltesers|Smarties|M&Ms|Celebrations|Quality Street|Roses": "Chocolate, yes. A bar? The Master has measured it. No." }
+    },
+    {
+      id: "crisps", emoji: "🥔", prompt: "Name a crisp flavour",
+      answers: [
+        "Salt and Vinegar", "Cheese and Onion", "Ready Salted|Plain|Salted|Lightly Salted", "Prawn Cocktail", "Smoky Bacon|Bacon",
+        "Roast Chicken|Chicken", "Beef|Roast Beef|Beef and Onion", "Sour Cream and Onion|Sour Cream and Chive", "Barbecue|BBQ",
+        "Sweet Chilli|Thai Sweet Chilli", "Pickled Onion", "Salt and Pepper|Sea Salt and Black Pepper|Salt and Black Pepper",
+        "Worcester Sauce", "Paprika", "Tomato Ketchup|Ketchup", "Marmite", "Flame Grilled Steak|Steak", "Lamb and Mint",
+        "Chicken Tikka|Tikka", "Pizza", "Jalapeno|Jalapeno and Cheese", "Chilli|Hot and Spicy|Spicy", "Mature Cheddar|Cheddar|Cheese",
+        "Honey Mustard", "Truffle", "Sea Salt and Cider Vinegar|Cider Vinegar", "Turkey and Stuffing", "Pigs in Blankets",
+        "Sausage and Tomato", "Prawn", "Spring Onion", "Sour Cream", "Onion", "Ham and Mustard", "Mexican Chilli",
+        "Cheese and Branston|Branston Pickle", "Lime and Black Pepper", "Hoisin Duck|Crispy Duck", "Southern Fried Chicken",
+        "Salt and Malt Vinegar", "Wasabi", "Balsamic Vinegar", "Chip Shop Curry|Curry", "Brussels Sprout", "Fish and Chips"
+      ],
+      traps: { "Pringles|Walkers|Doritos|Monster Munch|Quavers|Wotsits|Skips": "That's a brand, not a flavour. The Master wants the TASTE." }
+    },
+    {
+      id: "cereal", emoji: "🥣", prompt: "Name a breakfast cereal",
+      answers: [
+        "Cornflakes|Corn Flakes", "Weetabix", "Coco Pops|Cocoa Pops", "Rice Krispies|Rice Bubbles", "Frosties|Frosted Flakes",
+        "Cheerios", "Shreddies", "Crunchy Nut|Crunchy Nut Cornflakes", "Special K", "Porridge|Oats|Oatmeal|Ready Brek",
+        "Shredded Wheat", "Bran Flakes", "Golden Grahams", "Lucky Charms", "Froot Loops|Fruit Loops", "Cinnamon Toast Crunch",
+        "Cookie Crisp", "Honey Monster Puffs|Sugar Puffs|Puffs", "Muesli", "Granola", "Alpen", "Fruit n Fibre|Fruit and Fibre",
+        "All-Bran|All Bran", "Coco Shreddies", "Capn Crunch|Captain Crunch", "Honey Nut Cheerios", "Lion|Lion Cereal",
+        "Curiously Cinnamon|Cinnamon Grahams", "Krave", "Clusters", "Oatibix", "Corn Pops", "Raisin Bran", "Grape-Nuts|Grape Nuts",
+        "Chex", "Kix", "Trix", "Apple Jacks", "Ricicles", "Start", "Golden Nuggets", "Weetos", "Cheerios Oat Crisp",
+        "Malt Wheats|Malties", "Bran Buds", "Puffed Rice", "Choco Krispies", "Nesquik cereal|Nesquik", "Cini Minis"
+      ],
+      traps: { "Toast|Bacon|Eggs": "That's breakfast. Not cereal. Read the bowl." }
+    },
+    {
+      id: "pokemon", emoji: "⚡", prompt: "Name a Pokémon from the original 151",
+      answers: [
+        "Pikachu", "Charizard", "Bulbasaur", "Squirtle", "Charmander", "Eevee", "Mewtwo", "Mew", "Snorlax", "Jigglypuff", "Psyduck",
+        "Gengar", "Meowth", "Magikarp", "Gyarados", "Dragonite", "Blastoise", "Venusaur", "Lapras", "Ditto", "Onix", "Machamp",
+        "Alakazam", "Vaporeon", "Jolteon", "Flareon", "Raichu", "Articuno", "Zapdos", "Moltres", "Geodude", "Zubat", "Slowpoke",
+        "Cubone", "Abra", "Growlithe", "Arcanine", "Vulpix", "Ninetales", "Clefairy", "Ivysaur", "Charmeleon", "Wartortle",
+        "Caterpie", "Metapod", "Butterfree", "Weedle", "Kakuna", "Beedrill", "Pidgey", "Pidgeotto", "Pidgeot", "Rattata", "Raticate",
+        "Spearow", "Fearow", "Ekans", "Arbok", "Sandshrew", "Sandslash", "Nidoran", "Nidorina", "Nidoqueen", "Nidorino", "Nidoking",
+        "Clefable", "Wigglytuff", "Golbat", "Oddish", "Gloom", "Vileplume", "Paras", "Parasect", "Venonat", "Venomoth", "Diglett",
+        "Dugtrio", "Persian", "Golduck", "Mankey", "Primeape", "Poliwag", "Poliwhirl", "Poliwrath", "Kadabra", "Machop", "Machoke",
+        "Bellsprout", "Weepinbell", "Victreebel", "Tentacool", "Tentacruel", "Graveler", "Golem", "Ponyta", "Rapidash", "Slowbro",
+        "Magnemite", "Magneton", "Farfetchd", "Doduo", "Dodrio", "Seel", "Dewgong", "Grimer", "Muk", "Shellder", "Cloyster",
+        "Gastly", "Haunter", "Drowzee", "Hypno", "Krabby", "Kingler", "Voltorb", "Electrode", "Exeggcute", "Exeggutor", "Marowak",
+        "Hitmonlee", "Hitmonchan", "Lickitung", "Koffing", "Weezing", "Rhyhorn", "Rhydon", "Chansey", "Tangela", "Kangaskhan",
+        "Horsea", "Seadra", "Goldeen", "Seaking", "Staryu", "Starmie", "Mr Mime", "Scyther", "Jynx", "Electabuzz", "Magmar",
+        "Pinsir", "Tauros", "Porygon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Dratini", "Dragonair"
+      ],
+      traps: { "Lucario|Greninja|Togepi|Pichu|Lugia|Umbreon|Espeon|Sylveon|Rayquaza|Garchomp|Blaziken|Gardevoir": "Not one of the original 151. The Master is a Gen 1 purist.", "Ash|Misty|Brock|Team Rocket": "That's a trainer, not a Pokémon." }
+    },
+    {
+      id: "footballers", emoji: "👟", prompt: "Name a famous footballer (past or present)",
+      answers: [
+        "Lionel Messi|Messi", "Cristiano Ronaldo|Ronaldo|CR7", "Pele", "Diego Maradona|Maradona", "David Beckham|Beckham",
+        "Wayne Rooney|Rooney", "Steven Gerrard|Gerrard", "Mohamed Salah|Salah|Mo Salah", "Harry Kane|Kane", "Jude Bellingham|Bellingham",
+        "Erling Haaland|Haaland", "Kylian Mbappe|Mbappe", "Neymar", "Zinedine Zidane|Zidane", "Thierry Henry|Henry", "Ronaldinho",
+        "Kaka", "Johan Cruyff|Cruyff", "Franz Beckenbauer|Beckenbauer", "George Best|Best", "Bobby Charlton", "Bobby Moore",
+        "Gary Lineker|Lineker", "Alan Shearer|Shearer", "Michael Owen", "Frank Lampard|Lampard", "John Terry", "Rio Ferdinand",
+        "Paul Scholes|Scholes", "Ryan Giggs|Giggs", "Eric Cantona|Cantona", "Dennis Bergkamp|Bergkamp", "Didier Drogba|Drogba",
+        "Fernando Torres|Torres", "Luis Suarez|Suarez", "Kenny Dalglish|Dalglish", "Ian Rush", "Robbie Fowler|Fowler",
+        "Trent Alexander-Arnold|Trent|Alexander-Arnold|TAA", "Virgil van Dijk|Van Dijk", "Alisson|Alisson Becker", "Roberto Firmino|Firmino",
+        "Sadio Mane|Mane", "Bukayo Saka|Saka", "Declan Rice", "Phil Foden|Foden", "Kevin De Bruyne|De Bruyne|KDB", "Luka Modric|Modric",
+        "Andres Iniesta|Iniesta", "Xavi", "Sergio Ramos", "Iker Casillas|Casillas", "Gianluigi Buffon|Buffon", "Paolo Maldini|Maldini",
+        "Andrea Pirlo|Pirlo", "Francesco Totti|Totti", "Robert Lewandowski|Lewandowski", "Thomas Muller|Muller", "Manuel Neuer|Neuer",
+        "Toni Kroos|Kroos", "Karim Benzema|Benzema", "Antoine Griezmann|Griezmann", "Paul Pogba|Pogba", "N'Golo Kante|Kante",
+        "Robin van Persie|Van Persie", "Arjen Robben|Robben", "Zlatan Ibrahimovic|Zlatan|Ibrahimovic", "Samuel Eto'o|Etoo",
+        "Yaya Toure", "Sergio Aguero|Aguero", "David Silva", "Son Heung-min|Son|Sonny", "Jamie Vardy|Vardy", "Lamine Yamal|Yamal",
+        "Vinicius Junior|Vinicius|Vini Jr", "Rodri", "Pedri", "Ronaldo Nazario|R9|Brazilian Ronaldo", "Jamie Carragher|Carragher",
+        "Dixie Dean", "Duncan Ferguson", "Tim Cahill", "Peter Crouch|Crouch", "Paul Gascoigne|Gazza|Gascoigne",
+        "Mary Earps|Earps", "Alessia Russo|Russo", "Lucy Bronze", "Beth Mead", "Leah Williamson", "Chloe Kelly", "Marta",
+        "Megan Rapinoe|Rapinoe", "Alex Morgan", "Sam Kerr", "Aitana Bonmati|Bonmati", "Alexia Putellas|Putellas", "Lauren James"
+      ],
+      traps: { "Jurgen Klopp|Klopp|Pep Guardiola|Guardiola|Alex Ferguson|Arne Slot|Jose Mourinho|Mourinho": "That's a manager. The Master wants someone who actually kicks the ball." }
+    },
+    {
+      id: "sea-creatures", emoji: "🐙", prompt: "Name a sea creature",
+      answers: [
+        "Shark", "Whale", "Dolphin", "Octopus", "Jellyfish", "Starfish|Sea star", "Crab", "Lobster", "Seal", "Turtle|Sea turtle",
+        "Squid", "Clownfish", "Seahorse", "Stingray|Ray", "Eel", "Shrimp|Prawn", "Oyster", "Mussel", "Clam", "Coral", "Sea urchin",
+        "Walrus", "Sea lion", "Orca|Killer whale", "Narwhal", "Manatee", "Dugong", "Pufferfish|Blowfish", "Swordfish", "Tuna",
+        "Cod", "Anglerfish", "Barracuda", "Manta ray", "Hammerhead|Hammerhead shark", "Great white|Great white shark", "Blue whale",
+        "Humpback|Humpback whale", "Beluga", "Sperm whale", "Krill", "Plankton", "Sea cucumber", "Sea anemone|Anemone", "Nautilus",
+        "Cuttlefish", "Sea otter", "Sardine", "Mackerel", "Herring", "Halibut", "Plaice", "Marlin", "Moray eel", "Lionfish",
+        "Parrotfish", "Sunfish", "Barnacle", "Scallop", "Conch", "Hermit crab", "Sea slug|Nudibranch", "Sea snake", "Flying fish",
+        "Blobfish", "Sponge", "Haddock", "Anchovy", "Seabass|Sea bass", "Grouper", "Whale shark", "Basking shark", "Porpoise"
+      ],
+      traps: { "Mermaid|Kraken|Nemo|Spongebob": "Fictional. The Master has checked the whole ocean.", "Goldfish|Piranha|Trout|Pike": "Freshwater. Wrong water, mate." }
+    },
+    {
+      id: "farm-animals", emoji: "🐄", prompt: "Name a farm animal",
+      answers: [
+        "Cow|Cattle", "Pig", "Sheep", "Chicken|Hen", "Horse", "Goat", "Duck", "Donkey", "Turkey", "Goose", "Llama", "Alpaca",
+        "Rabbit", "Bull", "Lamb", "Rooster|Cockerel", "Pony", "Calf", "Ox|Oxen", "Mule", "Piglet", "Sheepdog|Dog", "Cat|Barn cat",
+        "Buffalo|Water buffalo", "Yak", "Guinea fowl", "Quail", "Bee|Honeybee", "Emu", "Ostrich", "Ferret", "Guinea pig", "Camel",
+        "Reindeer", "Bison", "Peacock", "Heifer", "Ram", "Ewe", "Boar|Sow", "Kid", "Foal", "Chick", "Duckling"
+      ],
+      traps: { "Tractor": "That's a vehicle. Lovely though. Very rural." }
+    },
+    {
+      id: "supermarkets", emoji: "🛒", prompt: "Name a UK supermarket",
+      answers: [
+        "Tesco", "Sainsburys", "Asda", "Aldi", "Lidl", "Morrisons", "Waitrose", "M&S|Marks and Spencer|Marks & Spencer|Marks and Sparks",
+        "Co-op|Coop|The Co-op", "Iceland", "Ocado", "Booths", "Spar", "Farmfoods", "Heron Foods|Heron", "Budgens", "Costco",
+        "Londis", "Nisa", "Whole Foods", "Makro", "B&M|B and M", "Home Bargains", "Jack's|Jacks", "Kwik Save", "Safeway",
+        "Somerfield", "Netto", "Fine Fare", "Morrisons Daily", "One Stop", "Premier", "Amazon Fresh", "Getir", "Gorillas"
+      ],
+      traps: { "Walmart|Kroger|Trader Joes|Target": "American. The Master shops on this side of the pond." }
+    },
+    {
+      id: "social-apps", emoji: "📱", prompt: "Name a social media app (past or present)",
+      answers: [
+        "Instagram|Insta", "TikTok", "Facebook", "Snapchat", "X|Twitter", "YouTube", "WhatsApp", "LinkedIn", "Reddit", "Pinterest",
+        "Threads", "BeReal", "Tumblr", "Discord", "Telegram", "Twitch", "Bluesky", "Mastodon", "WeChat", "Weibo", "Myspace",
+        "Bebo", "Vine", "Clubhouse", "Messenger|Facebook Messenger", "Signal", "Quora", "Flickr", "VK", "Line", "Kik", "Strava",
+        "Tinder", "Hinge", "Bumble", "Yik Yak", "Google Plus", "Friends Reunited", "MSN|MSN Messenger", "Habbo|Habbo Hotel",
+        "Club Penguin", "Ask.fm|AskFM", "Periscope", "Xiaohongshu|RedNote", "Douyin", "Truth Social", "Nextdoor", "Letterboxd", "Goodreads"
+      ],
+      traps: { "Google|Netflix|Spotify|Amazon": "Very popular. Not social media. The Master is offline in protest." }
+    },
+    {
+      id: "clothing", emoji: "👕", prompt: "Name an item of clothing",
+      answers: [
+        "T-shirt|Tee|T shirt", "Jeans", "Shirt", "Jumper|Sweater|Pullover", "Hoodie", "Dress", "Skirt", "Trousers", "Jacket",
+        "Coat", "Socks", "Shorts", "Hat", "Scarf", "Gloves", "Pants|Underpants|Boxers|Knickers|Briefs", "Bra", "Vest", "Tie", "Suit",
+        "Blazer", "Cardigan", "Leggings", "Tracksuit", "Pyjamas|Pajamas|PJs", "Dressing gown|Robe|Bathrobe", "Swimsuit|Swimming costume|Cossie",
+        "Bikini", "Blouse", "Polo shirt", "Waistcoat", "Dungarees|Overalls", "Onesie", "Poncho", "Kilt", "Sari", "Kimono", "Beanie",
+        "Cap|Baseball cap", "Belt", "Tights", "Joggers|Trackies", "Gilet", "Parka", "Raincoat|Mac|Cagoule", "Trench coat", "Fleece",
+        "Crop top", "Tank top", "Jumpsuit", "Playsuit|Romper", "Sarong", "Toga", "Apron", "Bow tie", "Mittens", "Balaclava",
+        "Bandana", "Polo neck|Turtleneck", "Chinos", "Cargo trousers|Cargos", "Culottes", "Kaftan", "Corset", "Petticoat", "Thong",
+        "Shell suit", "Body warmer", "Puffer jacket|Puffer", "Bomber jacket"
+      ],
+      traps: { "Shoes|Trainers|Boots|Sandals": "Footwear. The Master files that separately.", "Watch|Necklace|Ring|Earrings": "That's an accessory. You can't wear a ring as a coat." }
+    },
+    {
+      id: "shoes", emoji: "👠", prompt: "Name a type of shoe",
+      answers: [
+        "Trainers|Sneakers|Runners", "Boots", "High heels|Heels", "Sandals", "Flip flops|Thongs", "Slippers", "Loafers", "Brogues",
+        "Wellies|Wellington boots|Wellingtons|Rain boots", "Crocs", "Uggs|Ugg boots", "Doc Martens|DMs|Docs", "Stilettos", "Wedges",
+        "Platforms", "Espadrilles", "Moccasins", "Clogs", "Mules", "Chelsea boots", "Ankle boots", "Ballet flats|Flats|Pumps",
+        "Plimsolls", "Football boots|Boots and studs", "Hiking boots|Walking boots", "Ski boots", "Tap shoes", "Ballet shoes",
+        "Court shoes", "Kitten heels", "Mary Janes", "Slingbacks", "Peep toes", "Oxfords", "Derbies|Derby", "Monk straps",
+        "Boat shoes|Deck shoes", "Jelly shoes|Jellies", "Cowboy boots", "Thigh high boots", "Desert boots", "Winklepickers",
+        "Sliders|Slides", "Golf shoes", "Running shoes", "Birkenstocks", "Converse|Chucks", "Vans", "Brothel creepers|Creepers",
+        "Snow boots", "Spikes|Running spikes", "Bowling shoes", "Climbing shoes", "Gladiator sandals", "Combat boots", "Clarks"
+      ],
+      traps: { "Socks": "That's what goes INSIDE the shoe. The Master is not impressed." }
+    },
+    {
+      id: "cat-breeds", emoji: "🐱", prompt: "Name a breed of cat",
+      answers: [
+        "Persian", "Siamese", "Maine Coon", "Bengal", "Sphynx|Sphinx", "Ragdoll", "British Shorthair", "Scottish Fold", "Russian Blue",
+        "Abyssinian", "Burmese", "Birman", "Norwegian Forest", "Devon Rex", "Cornish Rex", "Exotic Shorthair", "Himalayan", "Oriental",
+        "Savannah", "Tonkinese", "Manx", "Siberian", "Turkish Van", "Turkish Angora|Angora", "American Shorthair", "Egyptian Mau",
+        "Somali", "Balinese", "Chartreux", "Ocicat", "Bombay", "Munchkin", "Selkirk Rex", "Burmilla", "Havana Brown", "Korat",
+        "Snowshoe", "Singapura", "LaPerm", "Toyger", "Ragamuffin", "Lykoi", "Nebelung", "Peterbald", "Japanese Bobtail"
+      ],
+      traps: { "Tabby|Ginger|Tortoiseshell|Calico|Tuxedo": "That's a colour pattern, not a breed. The Master has a cat. It's judging you too.", "Moggy|Moggie|Alley cat": "A beloved mix. Not a breed." }
+    },
+    {
+      id: "weather", emoji: "⛈️", prompt: "Name a type of weather",
+      answers: [
+        "Rain", "Snow", "Sun|Sunshine|Sunny", "Wind|Windy", "Fog", "Hail", "Thunder", "Lightning", "Storm", "Cloud|Cloudy", "Drizzle",
+        "Sleet", "Frost", "Mist", "Hurricane", "Tornado", "Blizzard", "Heatwave", "Drought", "Monsoon", "Typhoon", "Cyclone", "Smog",
+        "Haze", "Gale", "Breeze", "Thunderstorm", "Flood", "Ice", "Black ice", "Dew", "Humid|Humidity", "Overcast", "Showers",
+        "Downpour", "Squall", "Whirlwind", "Sandstorm", "Dust storm", "Hailstorm", "Snowstorm", "Cold snap", "Freezing rain",
+        "Waterspout", "Rainbow", "Heat", "Cold", "Indian summer", "Polar vortex", "Graupel", "Virga", "Monsoon rain"
+      ],
+      traps: { "Earthquake|Volcano|Tsunami": "That's geology being dramatic, not weather.", "Scouse weather|Grim": "Accurate. Not a type." }
+    },
+    {
+      id: "car-parts", emoji: "🔧", prompt: "Name a part of a car",
+      answers: [
+        "Wheel", "Engine", "Steering wheel", "Tyre|Tire", "Brakes|Brake", "Windscreen|Windshield", "Seat", "Door", "Headlights|Headlight",
+        "Bonnet|Hood", "Boot|Trunk", "Bumper", "Battery", "Exhaust", "Mirror|Wing mirror|Rear view mirror|Side mirror", "Gearbox|Transmission",
+        "Clutch", "Windscreen wipers|Wipers", "Radiator", "Seatbelt|Seat belt", "Horn", "Dashboard|Dash", "Accelerator|Gas pedal|Pedal",
+        "Handbrake|Parking brake", "Spark plug", "Alternator", "Piston", "Axle", "Suspension", "Airbag", "Fuel tank|Petrol tank",
+        "Indicator|Indicators|Blinker", "Gear stick|Gear lever|Stick shift", "Hubcap", "Roof", "Sunroof", "Carburettor|Carburetor",
+        "Crankshaft", "Camshaft", "Timing belt|Cambelt", "Fan belt", "Radio|Stereo", "Speedometer", "Odometer", "Glovebox|Glove compartment",
+        "Number plate|License plate|Registration plate", "Tailpipe", "Spoiler", "Grille", "Chassis", "Steering column", "Brake pads",
+        "Brake lights", "Fog lights", "Window", "Spare tyre|Spare wheel", "Catalytic converter", "Turbo|Turbocharger", "Cylinder",
+        "Driveshaft", "Starter motor", "Oil filter", "Air filter", "Fuel injector", "Wing", "Mudflap", "Cup holder", "Cigarette lighter",
+        "Rev counter|Tachometer", "Sat nav|GPS", "Head rest|Headrest", "Arm rest|Armrest", "Ignition", "Key|Car key", "Petrol cap|Fuel cap"
+      ]
+    },
+    {
+      id: "kitchen", emoji: "🥄", prompt: "Name a kitchen utensil or bit of cookware",
+      answers: [
+        "Spoon", "Fork", "Knife", "Spatula", "Whisk", "Ladle", "Frying pan|Pan|Skillet", "Saucepan", "Tongs", "Peeler|Potato peeler",
+        "Grater|Cheese grater", "Colander", "Sieve", "Rolling pin", "Chopping board|Cutting board", "Tin opener|Can opener",
+        "Bottle opener", "Corkscrew", "Masher|Potato masher", "Kitchen scissors|Scissors", "Measuring jug|Jug|Measuring cup",
+        "Garlic press", "Pestle and mortar|Mortar and pestle", "Zester", "Mandoline", "Slotted spoon", "Wooden spoon", "Pizza cutter",
+        "Baster", "Funnel", "Skewer", "Oven glove|Oven mitt", "Salad spinner", "Pastry brush", "Ice cream scoop", "Nutcracker", "Wok",
+        "Pot|Stock pot", "Baking tray|Baking sheet", "Mixing bowl|Bowl", "Casserole dish|Dutch oven", "Roasting tin|Roasting pan",
+        "Cake tin", "Muffin tin", "Sauce boat|Gravy boat", "Teapot", "Kettle", "Cafetiere|French press", "Egg timer", "Egg cup",
+        "Apple corer|Corer", "Melon baller", "Lemon squeezer|Juicer", "Cleaver", "Piping bag", "Cookie cutter", "Trivet", "Steamer",
+        "Thermometer|Meat thermometer", "Weighing scales|Scales", "Tea towel", "Sharpener|Knife sharpener", "Griddle pan", "Ramekin",
+        "Chopsticks", "Spork", "Butter knife", "Cheese knife", "Bread knife", "Blender", "Toaster", "Microwave", "Slow cooker|Crockpot",
+        "Air fryer", "Food processor", "Stand mixer|Mixer"
+      ]
+    },
+    {
+      id: "rhymes-day", emoji: "🌞", prompt: "Name a word that rhymes with DAY",
+      exact: true,
+      answers: [
+        "Say", "Play", "May", "Way", "Hey", "Stay", "Pay", "Bay", "Hay", "Ray", "Grey|Gray", "Okay|OK", "Away", "Today", "Pray|Prey",
+        "Tray", "Clay", "Spray", "Sway", "Weigh", "Lay", "Slay", "Fray", "Stray", "Bray", "Neigh", "Sleigh", "They", "Obey",
+        "Display", "Delay", "Decay", "Ballet", "Buffet", "Cafe", "Array", "Essay", "Holiday", "Birthday", "Anyway", "Relay",
+        "Replay", "Hooray", "Dismay", "Betray", "Convey", "Survey", "Portray", "Bouquet", "Beret", "Gourmet", "Fiance", "Matinee",
+        "Ole", "Yay", "Nay", "Jay", "Kay", "Gay", "Fey", "Flay", "Splay", "Allay", "Astray", "Sorbet", "Valet", "Chalet", "Crochet",
+        "Duvet", "Puree", "Toupee", "Monday", "Friday", "Sunday", "Doorway", "Hallway", "Highway", "Runway", "Subway", "Railway",
+        "Screenplay", "Foreplay", "Overstay", "Mayday", "Payday", "Heyday", "Midday", "Someday", "Yesterday", "Cabaret", "Communique",
+        "Resume", "Disarray", "Waylay", "Ricochet", "Lingerie", "Negligee", "Protege", "Soiree", "Entree", "Melee"
+      ],
+      traps: { "Day": "Rhyming it with itself. The Master has seen goldfish with more ambition." }
+    },
+    {
+      id: "central-america", emoji: "🌴", prompt: "Name a country in North America, Central America or the Caribbean",
+      answers: [
+        "USA|United States|America|United States of America|US", "Canada", "Mexico", "Jamaica", "Cuba", "Costa Rica", "Panama",
+        "Bahamas|The Bahamas", "Barbados", "Dominican Republic", "Haiti", "Guatemala", "Honduras", "El Salvador", "Nicaragua",
+        "Belize", "Trinidad and Tobago|Trinidad", "Grenada", "Saint Lucia|St Lucia", "Antigua and Barbuda|Antigua", "Dominica",
+        "Saint Kitts and Nevis|St Kitts and Nevis|St Kitts", "Saint Vincent and the Grenadines|St Vincent"
+      ],
+      traps: { "Puerto Rico|Bermuda|Greenland|Cayman Islands|Aruba": "A territory, not an independent country. The Master checked the passport.", "Brazil|Colombia|Venezuela": "South America. Close, but the Master has a map." }
+    },
+    {
+      id: "fictional-wizards", emoji: "🪄", prompt: "Name a fictional wizard, witch or sorcerer",
+      answers: [
+        "Gandalf", "Harry Potter|Harry", "Dumbledore|Albus Dumbledore", "Merlin", "Hermione|Hermione Granger", "Voldemort",
+        "Ron Weasley|Ron", "Saruman", "Doctor Strange", "Snape|Severus Snape", "Rincewind", "Mickey Mouse|Sorcerers Apprentice",
+        "Jafar", "Glinda", "Wicked Witch of the West|Elphaba", "Sabrina", "Willow|Willow Rosenberg", "Rasputin", "Morgana|Morgan le Fay",
+        "Radagast", "Howl", "Prospero", "Gargamel", "Ursula", "Maleficent", "Hagrid", "McGonagall|Minerva McGonagall", "Draco|Draco Malfoy",
+        "Neville|Neville Longbottom", "Luna|Luna Lovegood", "Sirius Black|Sirius", "Bellatrix|Bellatrix Lestrange", "Yennefer",
+        "Geralt", "Zatanna", "Scarlet Witch|Wanda", "Raistlin", "Elminster", "Zedd", "Ged|Sparrowhawk", "Granny Weatherwax",
+        "Mildred Hubble|Worst Witch", "Meg|Meg and Mog", "Winnie the Witch", "The Grand High Witch",
+        "Professor Quirrell|Quirrell", "Lockhart|Gilderoy Lockhart", "Tim the Enchanter", "Zordon", "Shazam the wizard", "Oz|The Wizard of Oz",
+        "Kiki", "Tasha", "Madame Mim", "Jadis|White Witch", "Coraline's Beldam|Beldam", "Sanderson Sisters|Winifred Sanderson",
+        "Mad Madam Mim", "Zelena", "Regina", "Agatha Harkness"
+      ],
+      traps: { "Me|You|The Master|Passthemaster": "Flattery will get you nowhere. Well. Slightly somewhere. But no." }
+    }
   ];
 
   if (typeof module !== "undefined" && module.exports) module.exports = CATEGORIES;
