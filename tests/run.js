@@ -132,6 +132,97 @@ check(overlap / 119 < 0.75, "daily runs repeat yesterday's categories too often 
 var orig = E.createDailyRun(CATS, "2027-03-01"), played = [1, 2, 3].map(function (i) { return orig.get(i).category.id; });
 var restored = E.createDailyRun(CATS.slice().reverse(), "2027-03-01", { prefix: played });
 check([1, 2, 3].every(function (i) { return restored.get(i).category.id === played[i - 1]; }), "prefix restore");
+// restoring a run from its saved category ids reproduces it EXACTLY: same prompts, same hands, same future rounds
+function sameRound(x, y) { return x.category.id === y.category.id && x.master.join() === y.master.join(); }
+var restoreFails = 0;
+for (var rs = 0; rs < 200; rs++) {
+  var played = 1 + (rs % 7);
+  var mk = rs % 2 ? function (o) { return E.createSurvivalRun(CATS, "restore-" + rs, "2027-01-15", o); }
+                  : function (o) { return E.createDailyRun(CATS, E.localDateKey(new Date(start.getTime() + rs * 86400000)), o); };
+  var a1 = mk(), prefixIds = [];
+  for (var pr = 1; pr <= played; pr++) prefixIds.push(a1.get(pr).category.id);
+  var b1 = mk({ prefix: prefixIds });
+  for (var cr = 1; cr <= played + 6; cr++) if (!sameRound(a1.get(cr), b1.get(cr))) { restoreFails++; break; }
+}
+check(restoreFails === 0, "restoring a saved run changed its rounds in " + restoreFails + "/200 runs");
+// every listed answer obeys its prompt's own rule
+CATS.forEach(function (c) {
+  if (c.rule) c.answers.forEach(function (a) { check(!E.checkRule(c, a.name), c.id + ": listed answer " + a.name + " breaks the prompt's rule"); });
+});
+// rules, traps and suggestions the professor flagged
+check(E.checkRule(byId["city-ends-a"], "Berlin"), "Berlin doesn't end in A");
+check(!E.checkRule(byId["city-ends-a"], "Addis Ababa"), "Addis Ababa does");
+check(E.checkRule(byId["rhymes-cat"], "Dog"), "Dog doesn't rhyme with cat");
+check(!E.checkRule(byId["rhymes-day"], "Café") && !E.checkRule(byId["rhymes-day"], "Ballet") && E.checkRule(byId["rhymes-day"], "Night"), "rhymes with DAY");
+check(E.checkRule(byId["number-films"], "Titanic") && !E.checkRule(byId["number-films"], "Se7en"), "number in the title");
+check(m("wheels-not-car", "Car").type === "trap", "a car isn't a non-car");
+["Pep Guardiola", "Jurgen Klopp"].forEach(function (x) { check(m("footballers", x).type !== "trap", x + " played professionally: no trap"); });
+check(m("olympic-sports", "Cricket").type !== "trap", "cricket was Olympic in 1900 and is back in 2028: no trap");
+check(m("economists", "Rachel Reeves").type !== "trap", "Rachel Reeves was a Bank of England economist: no trap");
+check(m("christmas-songs", "Merry Christmas Everybody").answer.name === "Merry Xmas Everybody", "Slade, not Shaky");
+check(m("composers", "Ludwig van Beethoven").answer.name === "Beethoven", "full names count as the listed composer");
+check(m("famous-ships", "RMS Titanic").answer.name === "Titanic" && m("london-landmarks", "Elizabeth Tower").answer.name === "Big Ben", "other names");
+check(m("four-letter-countries", "Eire").type === "answer" && m("pixar", "Hoppers").type === "answer" && m("pixar", "Toy Story 5").type === "answer", "up-to-date closed lists");
+check(m("breakfast", "Fried mushrooms").answer.name === "Mushrooms" && m("breakfast", "Tomato sauce").answer.name === "Ketchup", "full English aliases");
+check(m("pixar", "Toy Story 6").type === "invalid", "Toy Story 6 is not a typo of Toy Story 5");
+var ron = m("footballers", "Ronaldo"), congo = m("africa", "Congo"), dom = m("central-america", "Dominican");
+check(ron.type === "suggest" && ron.answers.length === 2, "Ronaldo: which one?");
+check(congo.type === "suggest" && congo.answers.length === 2, "Congo: which one?");
+check(dom.type === "suggest" && dom.answers.map(function (a) { return a.name; }).indexOf("Dominican Republic") !== -1, "Dominican: offers the Dominican Republic");
+// v2 rules: the wizard never holds the bottom third of his list
+for (var bt = 0; bt < 120; bt++) {
+  var brun = E.createSurvivalRun(CATS, "bottom-" + bt, "2027-06-01");
+  for (var br = 1; br <= 40; br++) {
+    var bround = brun.get(br), cut = Math.ceil(bround.category.size * 2 / 3);
+    bround.master.forEach(function (i) { check(i < cut, bround.category.id + " round " + br + ": zapped #" + (i + 1) + " of " + bround.category.size); });
+  }
+}
+check(E.rulesFor("2026-12-26") === 1 && E.rulesFor("2026-12-27") === 2, "new rules start at midnight on the 27th");
+// v2 rules: editing one prompt's list can only change the hands of that prompt's rounds, never anyone else's
+(function () {
+  var day = "2027-01-10", before = E.createDailyRun(CATS, day), edited = before.get(3).category.id;
+  var cats2 = CATS.map(function (c) {
+    if (c.id !== edited) return c;
+    var raw = { id: c.id, emoji: c.emoji, prompt: c.prompt, day: c.day, closed: c.closed,
+      answers: c.answers.map(function (a) { return a.names.join("|"); }).concat(["Something brand new"]) };
+    return E.prepareCategory(raw);
+  });
+  var after = E.createDailyRun(cats2, day);
+  for (var r = 1; r <= 40; r++) {
+    var x = before.get(r), y = after.get(r);
+    check(x.category.id === y.category.id, "round " + r + ": same prompt after another prompt's list changed");
+    if (x.category.id !== edited) check(x.master.join() === y.master.join(), "round " + r + ": same hand after " + edited + "'s list changed");
+  }
+})();
+check(E.fits(byId["transport"], "The Segway is a two-wheeled, self-balancing personal transporter"), "Segway is transport");
+check(E.fits(byId["body-parts"], "Navel: a hollowed area on the abdomen"), "the belly button is a body part");
+check(!E.fits(byId["christmas-songs"], "Dog: the dog is a domesticated descendant of the wolf"), "a dog is not a Christmas song");
+// ⚡ and ⌛ mean "zapped" and "out of time" in the share row, so no prompt can use them
+CATS.forEach(function (c) { check(!/⚡|⌛|🟩/.test(c.emoji), c.id + ": emoji " + c.emoji + " is reserved for the share row"); });
+// a day's fresh prompts open with a crowd-pleaser and avoid back-to-back styles where possible
+pinned.map(function (c) { return c.day; }).filter(function (d, i, all) { return all.indexOf(d) === i; }).forEach(function (day) {
+  var fr = E.orderFresh(CATS.filter(function (c) { return c.day === day; }), day);
+  var st = fr.map(E.styleOf);
+  check(st[0] === "category" || st[0] === "thing", day + ": fresh prompts should open with an open, non-word prompt");
+  var counts = {}; st.forEach(function (x) { counts[x] = (counts[x] || 0) + 1; });
+  var maxC = Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; }));
+  var repeats = st.filter(function (x, i) { return i && x === st[i - 1]; }).length;
+  check(repeats <= Math.max(0, 2 * maxC - st.length - 1), day + ": " + repeats + " back-to-back repeats of a style: " + st.join(","));
+});
+// the wizard holds the OBVIOUS answers: the top answer is in his hand far more often than the bottom one
+(function () {
+  var fr = byId.fruit, top = 0, bottom = 0;
+  for (var t = 0; t < 3000; t++) {
+    var h = E.masterPick(fr, E.masterCount(5, fr.size), E.mulberry32(t));
+    if (h.indexOf(0) !== -1) top++;
+    if (h.indexOf(fr.size - 1) !== -1) bottom++;
+  }
+  check(top > 1500 && bottom < 60, "round 5 hands should favour the obvious answers (top " + top + ", bottom " + bottom + " of 3000)");
+})();
+// the wizard's prediction is the first round where the most obvious answer is in his hand
+var pr = E.createDailyRun(CATS, "2027-02-02"), pRound = E.prediction(pr);
+check(pRound >= 1 && pr.get(pRound).master.indexOf(0) !== -1, "prediction round holds the top answer");
+for (var q2 = 1; q2 < pRound; q2++) check(pr.get(q2).master.indexOf(0) === -1, "prediction is the FIRST such round");
 // the clock gets shorter, but never silly
 check(E.timeLimit(1) === 30 && E.timeLimit(10) === 21 && E.timeLimit(50) === 10, "time limits");
 console.log("Daily overlap with yesterday (first 8 rounds): " + (overlap / 119).toFixed(2) + " categories/day");
@@ -139,7 +230,7 @@ check(E.puzzleNumber("2026-12-26") === 1, "puzzle #1 date");
 check(E.puzzleNumber("2027-01-01") === 7, "puzzle #7 date");
 
 console.log(CATS.length + " categories, " + CATS.reduce(function (a, c) { return a + c.size; }, 0) + " answers");
-console.log("ZAP share by round:", [1, 5, 10, 15, 20, 25, 30].map(function (r) { return "r" + r + "=" + Math.round(100 * E.zapFraction(r)) + "%"; }).join(" "));
+console.log("ZAP share of a 30-answer list by round:", [1, 5, 10, 15, 20, 25, 30].map(function (r) { return "r" + r + "=" + Math.round(100 * E.masterCount(r, 30) / 30) + "%"; }).join(" "));
 var unused = CATS.filter(function (c) { return !catUse[c.id]; }).map(function (c) { return c.id; });
 if (unused.length) console.log("Never used in a year of runs:", unused.join(", "));
 

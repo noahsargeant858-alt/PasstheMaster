@@ -9,6 +9,9 @@
  * "Main name|alias|alias". `traps` get a custom roast instead of a plain "not valid".
  * `exact: true` turns off typo suggestions (short words, rhymes). `day: "YYYY-MM-DD"` makes a
  * prompt open that day's Daily Run (fresh prompts land here every night), after which it joins Survival.
+ * `rule: {re, text}` is a hard pattern every answer must match (checked on the answer with spaces and
+ * punctuation stripped, e.g. "a$" for "ends with A"). `fit` lists words a real answer's Wikipedia
+ * summary should mention ("dinosaur", "theropod"...), used to sanity-check answers when there's no spellbook.
  */
 (function (root) {
   "use strict";
@@ -93,7 +96,7 @@
         "Oxygen|Hydrogen|Nitrogen|Carbon dioxide|Chlorine": "Gas? Yes. Noble? Not even slightly."
       }
     },
-    { id: "pl-winners", emoji: "🏆", prompt: "Name a club that won the Premier League (up to 2025)", closed: true,
+    { id: "pl-winners", emoji: "🏆", prompt: "Name a club that has won the Premier League", closed: true,
       answers: [
         "Manchester United|Man Utd|Man United|Man U|United", "Manchester City|Man City|City", "Liverpool|LFC",
         "Chelsea", "Arsenal", "Leicester City|Leicester", "Blackburn Rovers|Blackburn"
@@ -103,7 +106,7 @@
         "Tottenham|Spurs|Tottenham Hotspur": "Spurs? Winning the league? The Master laughed so hard it nearly fell off its throne."
       }
     },
-    { id: "world-cup", emoji: "⚽", prompt: "Name a country that won the FIFA World Cup before 2026", closed: true,
+    { id: "world-cup", emoji: "⚽", prompt: "Name a country that has won the FIFA World Cup", closed: true,
       answers: [
         "Brazil", "Germany|West Germany", "Argentina", "France", "Italy", "England", "Spain", "Uruguay"
       ],
@@ -148,15 +151,24 @@
         "Ophiuchus": "The 13th sign. The Master respects the deep cut, but no."
       }
     },
-    { id: "breakfast", emoji: "🍳", prompt: "Name something in a Full English breakfast", closed: true,
+    { id: "breakfast", emoji: "🍳", prompt: "Name something in a Full English breakfast",
+      fit: [
+        "food", "dish", "drink", "sausage", "pudding", "sauce", "bread", "egg", "meat", "bacon", "fish", "vegetable",
+        "fruit", "beverage", "condiment", "potato", "potatoes", "juice", "tea", "coffee", "cereal", "toast", "fried",
+        "breakfast", "mushroom", "tomato", "tomatoes", "bean", "preserve", "jam", "spread", "herring", "kipper",
+        "onion"
+      ],
       answers: [
         "Bacon", "Sausage|Sausages|Bangers", "Egg|Eggs|Fried egg|Scrambled egg|Poached egg", "Beans|Baked beans",
-        "Toast", "Black pudding", "Mushrooms|Mushroom", "Tomato|Tomatoes|Grilled tomato", "Hash brown|Hash browns",
-        "Fried bread", "Brown sauce|HP sauce", "Ketchup|Tomato ketchup|Red sauce", "Tea|Cup of tea|Brew",
-        "White pudding", "Bubble and squeak", "Orange juice|OJ", "Coffee", "Butter"
+        "Toast", "Black pudding", "Mushrooms|Mushroom|Fried mushrooms|Grilled mushrooms",
+        "Tomato|Tomatoes|Grilled tomato|Grilled tomatoes|Fried tomato|Fried tomatoes", "Hash brown|Hash browns",
+        "Fried bread", "Brown sauce|HP sauce", "Ketchup|Tomato ketchup|Red sauce|Tomato sauce",
+        "Tea|Cup of tea|Brew", "White pudding", "Bubble and squeak", "Orange juice|OJ", "Coffee", "Butter",
+        "Marmalade", "Fried potatoes|Sauteed potatoes|Potatoes", "Kippers|Kipper", "Hog's pudding",
+        "Fried onions|Onions"
       ],
       traps: {
-        "Croissant|Avocado|Avocado toast": "In a FULL ENGLISH? The Master is calling the police."
+        "Croissant|Avocado|Avocado toast|Avocado on toast|Smashed avocado": "In a FULL ENGLISH? The Master is calling the police."
       }
     },
     { id: "south-america", emoji: "🌎", prompt: "Name a country in South America", closed: true,
@@ -170,6 +182,13 @@
       }
     },
     { id: "insects", emoji: "🐞", prompt: "Name an insect",
+      fit: [
+        "insect", "beetle", "butterfly", "butterflies", "moth", "bee", "wasp", "ant", "fly", "flies", "bug",
+        "termite", "grasshopper", "cricket", "cicada", "flea", "louse", "lice", "aphid", "dragonfly", "dragonflies",
+        "damselfly", "damselflies", "mantis", "mantid", "earwig", "weevil", "mayfly", "mayflies", "ladybird",
+        "ladybug", "arthropod", "hexapod", "hornet", "midge", "gnat", "mosquito", "mosquitoes", "locust",
+        "silverfish", "lacewing", "firefly", "fireflies", "glowworm", "cockroach", "roach", "stick insect"
+      ],
       answers: [
         "Bee|Honeybee|Honey bee", "Ant", "Butterfly", "Fly|Housefly|House fly", "Mosquito", "Wasp", "Beetle",
         "Ladybird|Ladybug", "Grasshopper", "Dragonfly", "Moth", "Cockroach|Roach", "Bumblebee|Bumble bee", "Cricket",
@@ -185,6 +204,11 @@
       }
     },
     { id: "cocktails", emoji: "🍹", prompt: "Name a cocktail",
+      fit: [
+        "cocktail", "drink", "beverage", "liqueur", "rum", "gin", "vodka", "whisky", "whiskey", "tequila", "brandy",
+        "punch", "spirit", "wine", "champagne", "aperitif", "liquor", "highball", "sour", "julep", "spritz",
+        "mixed drink"
+      ],
       answers: [
         "Mojito", "Margarita", "Martini", "Pina Colada", "Cosmopolitan|Cosmo", "Espresso Martini", "Old Fashioned",
         "Pornstar Martini|Passion fruit martini", "Daiquiri|Strawberry daiquiri", "Bloody Mary",
@@ -197,19 +221,27 @@
         "Jagerbomb|Vodka Red Bull|VK": "That's not a cocktail, that's a Tuesday night in Concert Square."
       }
     },
-    { id: "cats", emoji: "🐅", prompt: "Name a member of the cat family (big or small, wild)",
+    { id: "cats", emoji: "🐅", prompt: "Name a wild cat (big or small)",
+      fit: [
+        "cat", "felid", "felidae", "feline", "lion", "tiger", "leopard", "lynx", "panther", "cougar", "puma",
+        "jaguar", "cheetah", "ocelot", "bobcat", "caracal", "serval", "wildcat", "felinae", "pantherinae",
+        "machairodont", "sabre-toothed", "saber-toothed"
+      ],
       answers: [
         "Lion", "Tiger", "Leopard", "Cheetah", "Jaguar", "Panther|Black panther", "Puma|Cougar|Mountain lion",
         "Lynx", "Snow leopard", "Ocelot", "Bobcat", "Caracal", "Serval", "Clouded leopard",
-        "Wildcat|Scottish wildcat", "Margay", "Jaguarundi", "Sand cat", "Fishing cat", "Pallas cat|Manul", "Liger",
-        "Tigon", "Sabre-toothed tiger|Smilodon"
+        "Wildcat|Scottish wildcat", "Margay", "Jaguarundi", "Sand cat", "Fishing cat", "Pallas cat|Manul",
+        "Sabre-toothed tiger|Smilodon"
       ],
       traps: {
         "Garfield|Tom|Cat in the Hat": "Cartoon. The Master wants nature documentaries.",
-        "Hyena": "Looks catty, is actually its own thing. Nice try."
+        "Hyena": "Looks catty, is actually its own thing. Nice try.",
+        "Liger|Tigon": "A zoo-bred hybrid. The Master said WILD.",
+        "Cat|House cat|Domestic cat|Moggy|Kitten": "Too domestic. The Master said WILD."
       }
     },
     { id: "rhymes-cat", emoji: "🐈", prompt: "Name a word that rhymes with CAT", exact: true,
+      rule: { re: "at(t|te)?s?$", text: "That doesn't rhyme with CAT. Say them both out loud." },
       answers: [
         "Hat", "Bat", "Mat", "Rat", "Sat", "Fat", "Pat", "Flat", "Chat", "That", "Splat", "Vat", "Brat", "Spat",
         "Gnat", "Slat", "Drat", "Scat", "Tat", "At", "Matt", "Combat", "Format", "Acrobat", "Aristocrat", "Habitat",
@@ -220,6 +252,13 @@
       }
     },
     { id: "dinosaurs", emoji: "🦖", prompt: "Name a dinosaur",
+      fit: [
+        "dinosaur", "theropod", "sauropod", "sauropodomorph", "ornithopod", "ceratopsian", "ceratopsid", "hadrosaur",
+        "hadrosaurid", "ankylosaur", "ankylosaurid", "stegosaur", "stegosaurian", "ornithischian", "saurischian",
+        "tyrannosaur", "tyrannosaurid", "dromaeosaur", "dromaeosaurid", "pachycephalosaur", "spinosaurid",
+        "abelisaurid", "titanosaur", "iguanodont", "maniraptoran", "coelurosaur", "carnosaur", "allosaurid",
+        "troodontid", "oviraptorosaur", "therizinosaur", "ornithomimid", "nodosaur", "nodosaurid"
+      ],
       answers: [
         "Tyrannosaurus Rex|T-Rex|T Rex|Tyrannosaurus|Trex", "Triceratops", "Velociraptor|Raptor", "Stegosaurus",
         "Brachiosaurus", "Diplodocus", "Spinosaurus", "Ankylosaurus", "Brontosaurus", "Iguanodon", "Allosaurus",
@@ -236,6 +275,9 @@
       }
     },
     { id: "pasta", emoji: "🍝", prompt: "Name a type of pasta",
+      fit: [
+        "pasta", "noodle", "dumpling", "macaroni", "spaghetti", "lasagne", "lasagna", "ravioli", "gnocchi"
+      ],
       answers: [
         "Spaghetti", "Penne", "Fusilli|Twists|Twirls", "Macaroni", "Lasagne|Lasagna", "Tagliatelle", "Linguine",
         "Ravioli", "Tortellini", "Farfalle|Bow tie|Bow ties|Bows", "Rigatoni", "Fettuccine", "Gnocchi",
@@ -248,6 +290,11 @@
       }
     },
     { id: "gemstones", emoji: "💎", prompt: "Name a gemstone",
+      fit: [
+        "gem", "gemstone", "mineral", "crystal", "stone", "jewel", "quartz", "beryl", "corundum", "opal", "garnet",
+        "jade", "amber", "pearl", "diamond", "chalcedony", "feldspar", "silicate", "jewellery", "jewelry",
+        "carbonate", "rock", "resin"
+      ],
       answers: [
         "Diamond", "Ruby", "Emerald", "Sapphire", "Pearl", "Amethyst", "Opal", "Topaz", "Jade", "Garnet",
         "Aquamarine", "Turquoise", "Onyx", "Peridot", "Tanzanite", "Citrine", "Tourmaline", "Moonstone",
@@ -260,6 +307,10 @@
       }
     },
     { id: "uk-cities", emoji: "🏙️", prompt: "Name a city in the UK",
+      fit: [
+        "city", "cities", "town", "capital", "county", "borough", "metropolitan", "settlement", "unitary",
+        "conurbation", "district", "parish", "port"
+      ],
       answers: [
         "London", "Manchester", "Liverpool", "Birmingham", "Leeds", "Glasgow", "Edinburgh", "Bristol", "Cardiff",
         "Belfast", "Sheffield", "Newcastle|Newcastle upon Tyne", "Nottingham", "Leicester", "Oxford", "Cambridge",
@@ -271,6 +322,11 @@
       }
     },
     { id: "flowers", emoji: "🌸", prompt: "Name a flower",
+      fit: [
+        "flower", "flowering", "plant", "genus", "species", "shrub", "herb", "herbaceous", "bulb", "orchid", "lily",
+        "lilies", "rose", "perennial", "annual", "cultivar", "bloom", "daisy", "daisies", "vine", "climber",
+        "wildflower", "angiosperm"
+      ],
       answers: [
         "Rose", "Tulip", "Daisy", "Sunflower", "Lily", "Daffodil", "Orchid", "Lavender", "Carnation", "Poppy",
         "Bluebell", "Dandelion", "Iris", "Violet", "Pansy", "Marigold", "Chrysanthemum", "Hydrangea", "Peony",
@@ -282,6 +338,10 @@
       }
     },
     { id: "trees", emoji: "🌳", prompt: "Name a type of tree",
+      fit: [
+        "tree", "shrub", "conifer", "genus", "species", "plant", "palm", "oak", "timber", "deciduous", "evergreen",
+        "woody", "angiosperm", "gymnosperm", "pine", "maple", "willow", "cultivar"
+      ],
       answers: [
         "Oak", "Pine", "Maple", "Birch|Silver birch", "Willow|Weeping willow", "Ash", "Elm", "Beech", "Cedar",
         "Spruce", "Fir|Douglas fir", "Redwood", "Sequoia", "Palm|Palm tree", "Yew", "Horse chestnut|Conker tree",
@@ -295,6 +355,14 @@
       }
     },
     { id: "instruments", emoji: "🎻", prompt: "Name a musical instrument",
+      fit: [
+        "instrument", "drum", "percussion", "keyboard", "organ", "guitar", "flute", "horn", "pipe", "string",
+        "woodwind", "brass", "harp", "bell", "synthesizer", "synthesiser", "idiophone", "aerophone", "chordophone",
+        "membranophone", "electrophone", "lute", "zither", "whistle", "piano", "violin", "fiddle", "reed", "bagpipe",
+        "trumpet", "clarinet", "oboe", "saxophone", "cymbal", "xylophone", "accordion", "harmonica", "sitar",
+        "ukulele", "banjo", "mandolin", "cello", "bass", "trombone", "tuba", "recorder", "kazoo", "theremin",
+        "triangle", "tambourine"
+      ],
       answers: [
         "Guitar|Electric guitar|Acoustic guitar", "Piano", "Drums|Drum|Drum kit", "Violin|Fiddle", "Trumpet",
         "Flute", "Saxophone|Sax", "Cello", "Clarinet", "Bass guitar|Bass", "Harp", "Trombone", "Ukulele|Uke",
@@ -308,6 +376,10 @@
       }
     },
     { id: "ball-sports", emoji: "🏀", prompt: "Name a sport played with a ball",
+      fit: [
+        "sport", "game", "ball", "football", "rugby", "hockey", "tennis", "cricket", "golf", "basketball",
+        "baseball", "volleyball", "handball", "polo", "racket", "racquet", "bat-and-ball", "team"
+      ],
       answers: [
         "Football|Soccer", "Basketball", "Tennis", "Cricket", "Rugby|Rugby union|Rugby league", "Golf", "Baseball",
         "Volleyball", "American football|NFL|Gridiron", "Hockey|Field hockey", "Table tennis|Ping pong", "Netball",
@@ -323,6 +395,11 @@
       }
     },
     { id: "herbs-spices", emoji: "🌿", prompt: "Name a herb or spice",
+      fit: [
+        "herb", "spice", "plant", "seasoning", "seed", "condiment", "flavour", "flavor", "flavouring", "flavoring",
+        "genus", "species", "leaf", "leaves", "root", "bark", "pepper", "aromatic", "culinary", "rhizome", "berry",
+        "berries", "cultivar", "mint", "chili", "chilli"
+      ],
       answers: [
         "Basil", "Oregano", "Thyme", "Rosemary", "Parsley", "Mint", "Coriander|Cilantro", "Sage", "Cinnamon",
         "Black pepper|Pepper|Peppercorn", "Paprika|Smoked paprika", "Cumin", "Turmeric", "Ginger", "Dill", "Chives",
@@ -336,6 +413,9 @@
       }
     },
     { id: "cheese", emoji: "🧀", prompt: "Name a type of cheese",
+      fit: [
+        "cheese"
+      ],
       answers: [
         "Cheddar", "Mozzarella", "Brie", "Parmesan|Parmigiano Reggiano", "Feta", "Gouda", "Camembert", "Stilton",
         "Edam", "Emmental|Swiss|Swiss cheese|Emmentaler", "Gruyere", "Halloumi", "Ricotta", "Mascarpone",
@@ -360,6 +440,10 @@
       }
     },
     { id: "fruit", emoji: "🍓", prompt: "Name a fruit",
+      fit: [
+        "fruit", "berry", "berries", "plant", "tree", "genus", "species", "cultivar", "citrus", "drupe", "pome",
+        "melon", "gourd", "vine", "hybrid", "shrub", "apple", "banana", "grape", "nut"
+      ],
       answers: [
         "Apple", "Banana", "Orange", "Strawberry", "Grape|Grapes", "Pear", "Mango", "Pineapple", "Watermelon",
         "Cherry", "Peach", "Lemon", "Kiwi|Kiwi fruit", "Raspberry", "Blueberry", "Plum", "Lime", "Melon", "Coconut",
@@ -371,6 +455,11 @@
       }
     },
     { id: "veg", emoji: "🥕", prompt: "Name a vegetable",
+      fit: [
+        "vegetable", "plant", "root", "tuber", "legume", "bean", "brassica", "cultivar", "species", "genus", "crop",
+        "leaf", "leaves", "squash", "gourd", "onion", "cabbage", "pea", "fungus", "fungi", "mushroom", "herb",
+        "lettuce", "potato", "potatoes", "tomato", "tomatoes", "pepper", "maize", "corn", "seaweed", "allium"
+      ],
       answers: [
         "Carrot", "Potato", "Broccoli", "Onion", "Peas|Pea", "Cabbage", "Cauliflower", "Lettuce", "Spinach",
         "Cucumber", "Pepper|Bell pepper|Capsicum", "Sweetcorn|Corn|Maize|Corn on the cob", "Mushroom",
@@ -385,6 +474,11 @@
       }
     },
     { id: "dogs", emoji: "🐕", prompt: "Name a breed of dog",
+      fit: [
+        "dog", "breed", "hound", "terrier", "spaniel", "retriever", "sheepdog", "mastiff", "poodle", "pointer",
+        "setter", "collie", "canine", "lapdog", "gundog", "herding", "spitz", "pinscher", "schnauzer", "bulldog",
+        "shepherd"
+      ],
       answers: [
         "Labrador|Labrador retriever|Lab", "Golden retriever", "German shepherd|Alsatian", "Poodle",
         "French bulldog|Frenchie", "Bulldog|English bulldog|British bulldog", "Beagle", "Rottweiler",
@@ -396,10 +490,16 @@
       ],
       traps: {
         "Wolf|Fox": "Wild animal. The Master suggests you don't try to walk it.",
-        "Scooby Doo|Snoopy": "Cartoon. Breed unknown. Ruh-roh."
+        "Scooby Doo|Snoopy": "Cartoon. Breed unknown. Ruh-roh.",
+        "Hot dog|Corn dog": "That's lunch, not a breed. The Master has eaten worse."
       }
     },
     { id: "birds", emoji: "🐦", prompt: "Name a bird",
+      fit: [
+        "bird", "songbird", "raptor", "passerine", "owl", "parrot", "duck", "gull", "finch", "warbler", "hawk",
+        "eagle", "falcon", "heron", "penguin", "pigeon", "dove", "crow", "corvid", "waterfowl", "seabird", "wader",
+        "fowl", "poultry", "aves", "avian", "flightless", "ratite"
+      ],
       answers: [
         "Robin", "Eagle", "Pigeon", "Sparrow", "Owl", "Parrot", "Penguin", "Crow", "Seagull|Gull", "Blackbird",
         "Swan", "Duck", "Flamingo", "Ostrich", "Peacock|Peafowl|Peahen", "Hawk", "Falcon|Peregrine falcon",
@@ -412,6 +512,10 @@
       }
     },
     { id: "cars", emoji: "🚗", prompt: "Name a car manufacturer",
+      fit: [
+        "car", "automobile", "automaker", "automotive", "manufacturer", "motor", "vehicle", "company", "brand",
+        "marque", "corporation", "carmaker"
+      ],
       answers: [
         "Ford", "Toyota", "BMW", "Mercedes|Mercedes-Benz|Merc", "Audi", "Volkswagen|VW", "Ferrari", "Tesla", "Honda",
         "Nissan", "Lamborghini|Lambo", "Porsche", "Vauxhall", "Kia", "Hyundai", "Mazda", "Jaguar",
@@ -424,6 +528,16 @@
       }
     },
     { id: "transport", emoji: "🚆", prompt: "Name a mode of transport",
+      fit: [
+        "transport", "transportation", "vehicle", "travel", "ship", "boat", "aircraft", "train", "rail", "railway",
+        "road", "car", "bicycle", "cycle", "bus", "tram", "carriage", "vessel", "craft", "locomotion", "ride",
+        "riding", "walking", "mobility", "conveyance", "lift", "elevator", "spacecraft", "rocket", "cable car",
+        "ferry", "taxi", "motorcycle", "scooter", "sled", "sledge", "horse", "skateboard", "transporter", "airship",
+        "balloon", "hovercraft", "glider", "canoe", "kayak", "raft", "yacht", "cart", "wagon", "lorry", "truck",
+        "van", "coach", "monorail", "funicular", "escalator", "gondola", "rickshaw", "jet", "plane", "airplane",
+        "aeroplane", "helicopter", "submarine", "unicycle", "moped", "tractor", "camel", "donkey", "mule",
+        "elephant", "skate", "ski", "snowboard", "surfboard", "zip line", "wheel"
+      ],
       answers: [
         "Car", "Bus", "Train", "Bicycle|Bike|Cycle|Cycling", "Plane|Aeroplane|Airplane|Aircraft", "Boat", "Ship",
         "Motorbike|Motorcycle", "Taxi|Cab", "Tram", "Underground|Tube|Subway|Metro|Merseyrail", "Helicopter",
@@ -437,6 +551,13 @@
       }
     },
     { id: "body-parts", emoji: "🦵", prompt: "Name a part of the human body",
+      fit: [
+        "body", "anatomy", "anatomical", "organ", "bone", "muscle", "tissue", "gland", "joint", "nerve", "vein",
+        "artery", "skin", "limb", "human", "tooth", "teeth", "cell", "part", "vertebrate", "skeletal", "blood",
+        "brain", "heart", "lung", "eye", "ear", "hair", "nail", "abdomen", "torso", "chest", "face", "head", "neck",
+        "arm", "leg", "hand", "foot", "feet", "finger", "toe", "mouth", "nose", "tongue", "lip", "knee", "hip",
+        "shoulder", "mammal", "region", "structure", "ligament", "tendon", "cartilage", "duct", "membrane", "cavity"
+      ],
       answers: [
         "Head", "Arm", "Leg", "Hand", "Foot|Feet", "Eye", "Nose", "Mouth", "Ear", "Finger", "Toe", "Knee", "Elbow",
         "Shoulder", "Neck", "Back", "Chest", "Stomach|Belly|Tummy", "Hip", "Ankle", "Wrist", "Thumb", "Heel", "Chin",
@@ -447,6 +568,11 @@
       }
     },
     { id: "jobs", emoji: "👷", prompt: "Name a job",
+      fit: [
+        "occupation", "job", "profession", "professional", "worker", "person", "people", "employee", "trade",
+        "tradesperson", "tradesman", "career", "practitioner", "specialist", "officer", "official", "role",
+        "craftsman", "craftsperson", "artisan", "operator", "technician", "service", "staff", "crew", "member"
+      ],
       answers: [
         "Doctor", "Teacher", "Nurse", "Police officer|Policeman|Policewoman|Cop|Police",
         "Firefighter|Fireman|Firewoman", "Lawyer", "Accountant", "Engineer", "Chef|Cook", "Pilot", "Dentist",
@@ -459,6 +585,9 @@
       }
     },
     { id: "shakespeare", emoji: "🎭", prompt: "Name a play by Shakespeare",
+      fit: [
+        "shakespeare"
+      ],
       answers: [
         "Romeo and Juliet", "Hamlet", "Macbeth", "Othello", "A Midsummer Nights Dream|Midsummer Nights Dream",
         "King Lear", "The Tempest|Tempest", "Twelfth Night", "Much Ado About Nothing", "Julius Caesar",
@@ -475,7 +604,11 @@
         "Shakespeare in Love": "That's a film. With Gwyneth Paltrow."
       }
     },
-    { id: "greek-gods", emoji: "⚡", prompt: "Name a Greek god or goddess",
+    { id: "greek-gods", emoji: "🏛️", prompt: "Name a Greek god or goddess",
+      fit: [
+        "god", "goddess", "deity", "deities", "titan", "titaness", "olympian", "mythology", "mythological",
+        "primordial", "nymph", "personification", "divine", "divinity", "immortal", "demigod"
+      ],
       answers: [
         "Zeus", "Poseidon", "Hades", "Athena|Athene", "Apollo", "Aphrodite", "Ares", "Hermes", "Hera", "Artemis",
         "Demeter", "Dionysus", "Hephaestus", "Hestia", "Persephone", "Eros", "Nike", "Gaia", "Kronos|Cronus",
@@ -487,20 +620,26 @@
       }
     },
     { id: "board-games", emoji: "🎲", prompt: "Name a board game",
+      fit: [
+        "game", "board"
+      ],
       answers: [
         "Monopoly", "Chess", "Scrabble", "Cluedo|Clue", "Snakes and Ladders", "Risk", "Ludo", "Draughts|Checkers",
         "Trivial Pursuit", "Connect Four|Connect 4", "Guess Who", "Backgammon", "Battleships|Battleship",
         "Operation", "Mouse Trap", "Catan|Settlers of Catan", "Game of Life|Life", "Ticket to Ride", "Pandemic",
-        "Carcassonne", "Go", "Othello|Reversi", "Mahjong", "Sorry", "Pictionary", "Articulate", "Kerplunk",
+        "Carcassonne", "Go", "Othello|Reversi", "Mahjong", "Sorry", "Pictionary", "Articulate",
         "Hungry Hippos|Hungry Hungry Hippos", "Mastermind", "Stratego"
       ],
       traps: {
         "Uno|Poker|Snap|Go Fish": "That's a card game. Nice try.",
-        "Jenga|Twister": "No board. The Master looked.",
-        "Fortnite|FIFA": "That's a video game. Go outside."
+        "Fortnite|FIFA": "That's a video game. Go outside.",
+        "Jenga|Twister|Kerplunk": "No board. The Master looked."
       }
     },
     { id: "dances", emoji: "💃", prompt: "Name a style of dance",
+      fit: [
+        "dance", "dancing", "ballet", "ballroom", "step", "folk", "choreography", "dancer"
+      ],
       answers: [
         "Ballet", "Salsa", "Tango", "Waltz", "Hip hop", "Breakdancing|Breaking|Breakdance",
         "Tap|Tap dance|Tap dancing", "Jazz", "Contemporary", "Ballroom", "Cha cha|Cha cha cha", "Rumba", "Samba",
@@ -540,6 +679,10 @@
       }
     },
     { id: "economists", emoji: "🧮", prompt: "Name a famous economist",
+      fit: [
+        "economist", "economics", "economic", "banker", "governor", "statistician", "philosopher", "sociologist",
+        "chancellor", "central bank", "monetary", "political economy", "nobel"
+      ],
       answers: [
         "Adam Smith|Smith", "John Maynard Keynes|Keynes", "Karl Marx|Marx", "Milton Friedman|Friedman",
         "Friedrich Hayek|Hayek", "David Ricardo|Ricardo", "Thomas Malthus|Malthus", "Paul Krugman|Krugman",
@@ -552,10 +695,13 @@
       ],
       traps: {
         "Warren Buffett|Buffett|Elon Musk|Jeff Bezos": "An investor/billionaire, not an economist. The Master marks you down.",
-        "Rishi Sunak|Rachel Reeves": "A politician. Being in charge of the economy is not the same thing, apparently."
+        "Rishi Sunak": "A politician. Being in charge of the economy is not the same thing, apparently."
       }
     },
     { id: "indices", emoji: "📊", prompt: "Name a stock market index",
+      fit: [
+        "index", "indices", "stock", "market", "exchange", "benchmark", "equity", "equities", "shares", "average"
+      ],
       answers: [
         "FTSE 100|FTSE|Footsie", "S&P 500|S and P 500|SP500|S and P|SP 500",
         "Dow Jones|Dow|Dow Jones Industrial Average", "Nasdaq|Nasdaq Composite|Nasdaq 100", "Nikkei|Nikkei 225",
@@ -570,6 +716,10 @@
       }
     },
     { id: "currencies", emoji: "💱", prompt: "Name a currency",
+      fit: [
+        "currency", "currencies", "money", "coin", "unit", "monetary", "cryptocurrency", "legal tender", "banknote",
+        "denomination", "cash"
+      ],
       answers: [
         "Pound|Pound sterling|Sterling|British pound|GBP", "Dollar|US dollar|USD", "Euro|EUR", "Yen|Japanese yen",
         "Rupee", "Yuan|Renminbi|RMB", "Franc|Swiss franc", "Peso", "Rouble|Ruble", "Won", "Krona", "Krone", "Real",
@@ -582,6 +732,9 @@
       }
     },
     { id: "colours", emoji: "🎨", prompt: "Name a colour",
+      fit: [
+        "colour", "color", "shade", "hue", "pigment", "dye", "tint", "tone", "spectrum"
+      ],
       answers: [
         "Red", "Blue", "Green", "Yellow", "Purple", "Orange", "Pink", "Black", "White", "Brown", "Grey|Gray",
         "Turquoise", "Gold", "Silver", "Navy|Navy blue", "Maroon", "Beige", "Cream", "Lilac", "Lavender", "Violet",
@@ -624,7 +777,8 @@
         "Bern|Berne", "Reykjavik", "Edinburgh", "Cardiff", "Belfast", "Kyiv|Kiev", "Bucharest", "Sofia", "Belgrade",
         "Zagreb", "Ljubljana", "Bratislava", "Vilnius", "Riga", "Tallinn", "Minsk", "Chisinau", "Tirana", "Skopje",
         "Sarajevo", "Podgorica", "Pristina", "Luxembourg|Luxembourg City", "Valletta", "Monaco", "Vaduz",
-        "Andorra la Vella", "San Marino", "Vatican City|Vatican", "Nicosia", "Ankara", "Tbilisi", "Yerevan", "Baku"
+        "Andorra la Vella", "San Marino", "Vatican City|Vatican", "Nicosia", "Ankara", "Tbilisi", "Yerevan", "Baku",
+        "Astana|Nur-Sultan"
       ],
       traps: {
         "Zurich|Geneva": "Switzerland's capital is Bern. The Master is ruthlessly precise.",
@@ -653,7 +807,7 @@
         "Sudan", "South Sudan", "Uganda", "Tanzania", "Rwanda", "Burundi", "Somalia", "Djibouti", "Eritrea",
         "Zimbabwe", "Zambia", "Malawi", "Mozambique", "Madagascar", "Botswana", "Namibia", "Angola",
         "Democratic Republic of the Congo|DRC|DR Congo|Congo Kinshasa|Zaire",
-        "Republic of the Congo|Congo|Congo Brazzaville", "Cameroon", "Gabon", "Equatorial Guinea",
+        "Republic of the Congo|Congo Brazzaville|Congo-Brazzaville", "Cameroon", "Gabon", "Equatorial Guinea",
         "Central African Republic|CAR", "Chad", "Niger", "Mali", "Burkina Faso", "Senegal", "Gambia|The Gambia",
         "Guinea", "Guinea-Bissau", "Sierra Leone", "Liberia", "Ivory Coast|Cote dIvoire|Cote d Ivoire", "Togo",
         "Benin", "Mauritania", "Cape Verde|Cabo Verde", "Sao Tome and Principe", "Seychelles", "Mauritius",
@@ -703,6 +857,10 @@
       }
     },
     { id: "painters", emoji: "🖼️", prompt: "Name a famous painter",
+      fit: [
+        "painter", "artist", "painting", "paintings", "illustrator", "printmaker", "muralist", "sculptor",
+        "draughtsman", "draftsman", "artwork", "art"
+      ],
       answers: [
         "Leonardo da Vinci|Da Vinci|Leonardo", "Pablo Picasso|Picasso", "Vincent van Gogh|Van Gogh",
         "Claude Monet|Monet", "Michelangelo", "Rembrandt", "Salvador Dali|Dali", "Frida Kahlo|Kahlo",
@@ -719,6 +877,10 @@
       }
     },
     { id: "languages", emoji: "🗣️", prompt: "Name a language",
+      fit: [
+        "language", "languages", "dialect", "tongue", "spoken", "creole", "pidgin", "sign", "lingua franca",
+        "linguistic"
+      ],
       answers: [
         "English", "Spanish", "French", "German", "Mandarin|Chinese|Mandarin Chinese", "Arabic", "Italian",
         "Japanese", "Portuguese", "Russian", "Hindi", "Korean", "Dutch", "Greek", "Welsh", "Latin", "Turkish",
@@ -731,6 +893,10 @@
       }
     },
     { id: "fast-food", emoji: "🍔", prompt: "Name a fast food chain",
+      fit: [
+        "restaurant", "restaurants", "chain", "fast food", "fast-food", "food", "franchise", "company", "brand",
+        "takeaway", "takeout", "drive-through", "pizzeria", "coffeehouse", "bakery", "cafe", "café", "diner"
+      ],
       answers: [
         "McDonalds|Maccies|Maccas|Mickey Ds|Mcdonald", "KFC|Kentucky Fried Chicken", "Burger King|BK", "Subway",
         "Greggs", "Dominos|Dominoes", "Pizza Hut", "Nandos", "Five Guys", "Taco Bell", "Wendys", "Starbucks",
@@ -744,6 +910,10 @@
       }
     },
     { id: "bread", emoji: "🥖", prompt: "Name a type of bread",
+      fit: [
+        "bread", "flatbread", "loaf", "loaves", "bun", "roll", "dough", "baked", "pastry", "cracker", "biscuit",
+        "cake", "dumpling", "sourdough", "bagel", "pancake", "wafer", "toast", "yeast", "leavened", "unleavened"
+      ],
       answers: [
         "White|White bread", "Brown|Brown bread", "Sourdough", "Baguette|French stick", "Wholemeal|Whole wheat",
         "Ciabatta", "Naan|Nan", "Pitta|Pita", "Bagel", "Focaccia", "Croissant", "Brioche", "Rye", "Garlic bread",
@@ -792,13 +962,14 @@
     { id: "tube-lines", emoji: "🚇", prompt: "Name a London Underground line", closed: true,
       answers: [
         "Central", "Northern", "Piccadilly", "Victoria", "Jubilee", "District", "Circle", "Bakerloo", "Metropolitan",
-        "Hammersmith and City|Hammersmith", "Waterloo and City", "Elizabeth|Elizabeth line|Crossrail"
+        "Hammersmith and City|Hammersmith", "Waterloo and City"
       ],
       traps: {
-        "Overground|DLR|Docklands Light Railway": "Not technically the Underground. The Master is a pedant AND a trainspotter."
+        "Overground|DLR|Docklands Light Railway": "Not technically the Underground. The Master is a pedant AND a trainspotter.",
+        "Elizabeth|Elizabeth line|Crossrail": "It's on the Tube map, but it isn't the Underground. The Master is a pedant AND a trainspotter."
       }
     },
-    { id: "greek-letters", emoji: "Ω", prompt: "Name a letter of the Greek alphabet", closed: true, exact: true,
+    { id: "greek-letters", emoji: "🔣", prompt: "Name a letter of the Greek alphabet", closed: true, exact: true,
       answers: [
         "Alpha", "Beta", "Omega", "Delta", "Pi", "Gamma", "Sigma", "Theta", "Lambda", "Epsilon", "Zeta", "Mu", "Phi",
         "Psi", "Chi", "Kappa", "Tau", "Rho", "Eta", "Iota", "Nu", "Xi", "Omicron", "Upsilon"
@@ -819,13 +990,18 @@
         "Toy Story", "Finding Nemo", "Up", "Monsters Inc|Monsters, Inc", "The Incredibles|Incredibles", "Cars",
         "Inside Out", "Coco", "Ratatouille", "WALL-E|Wall E", "Toy Story 2", "Toy Story 3", "Toy Story 4", "Brave",
         "Finding Dory", "Monsters University", "Incredibles 2", "Inside Out 2", "A Bugs Life", "Cars 2", "Cars 3",
-        "Soul", "Luca", "Turning Red", "Onward", "The Good Dinosaur|Good Dinosaur", "Elemental", "Lightyear", "Elio"
+        "Soul", "Luca", "Turning Red", "Onward", "The Good Dinosaur|Good Dinosaur", "Elemental", "Lightyear", "Elio",
+        "Hoppers", "Toy Story 5"
       ],
       traps: {
         "Frozen|Moana|Encanto|Shrek|The Lion King|Tangled|Zootopia|Zootropolis": "Not Pixar. The desk lamp is disappointed in you."
       }
     },
     { id: "superheroes", emoji: "🦸", prompt: "Name a superhero",
+      fit: [
+        "superhero", "superheroine", "hero", "heroine", "character", "comic", "comics", "marvel", "dc", "vigilante",
+        "mutant", "superheroes", "superpower", "antihero"
+      ],
       answers: [
         "Spider-Man|Spiderman", "Batman", "Superman", "Iron Man", "Wonder Woman", "Captain America", "Thor",
         "Hulk|The Hulk", "Black Panther", "Wolverine", "The Flash|Flash", "Aquaman", "Black Widow", "Captain Marvel",
@@ -847,6 +1023,14 @@
       ]
     },
     { id: "scientists", emoji: "🔬", prompt: "Name a famous scientist",
+      fit: [
+        "scientist", "physicist", "chemist", "biologist", "mathematician", "astronomer", "engineer", "inventor",
+        "naturalist", "geologist", "geneticist", "physician", "psychologist", "botanist", "zoologist", "researcher",
+        "polymath", "philosopher", "crystallographer", "astrophysicist", "cosmologist", "microbiologist",
+        "biochemist", "neuroscientist", "computer scientist", "primatologist", "palaeontologist", "paleontologist",
+        "ethologist", "anthropologist", "statistician", "nurse", "doctor", "surgeon", "pharmacologist",
+        "bacteriologist", "virologist", "ecologist", "oceanographer", "meteorologist", "economist", "nobel", "science"
+      ],
       answers: [
         "Albert Einstein|Einstein", "Isaac Newton|Newton", "Charles Darwin|Darwin", "Marie Curie|Curie",
         "Stephen Hawking|Hawking", "Galileo|Galileo Galilei", "Nikola Tesla|Tesla", "Thomas Edison|Edison",
@@ -863,17 +1047,32 @@
       }
     },
     { id: "composers", emoji: "🎼", prompt: "Name a classical composer",
+      fit: [
+        "composer", "musician", "pianist", "organist", "conductor", "songwriter", "violinist", "music",
+        "harpsichordist", "cellist", "lutenist", "guitarist"
+      ],
       answers: [
-        "Mozart", "Beethoven", "Bach", "Tchaikovsky", "Chopin", "Vivaldi", "Handel", "Haydn", "Schubert", "Brahms",
-        "Wagner", "Verdi", "Puccini", "Debussy", "Ravel", "Strauss|Johann Strauss|Richard Strauss", "Liszt",
-        "Mendelssohn", "Mahler", "Elgar", "Holst", "Vaughan Williams", "Purcell", "Britten",
-        "Rachmaninoff|Rachmaninov", "Stravinsky", "Prokofiev", "Shostakovich", "Dvorak", "Grieg"
+        "Mozart|Wolfgang Amadeus Mozart", "Beethoven|Ludwig van Beethoven", "Bach|Johann Sebastian Bach|JS Bach",
+        "Tchaikovsky|Pyotr Ilyich Tchaikovsky|Peter Tchaikovsky", "Chopin|Frederic Chopin",
+        "Vivaldi|Antonio Vivaldi", "Handel|George Frideric Handel|George Frederick Handel", "Haydn|Joseph Haydn",
+        "Schubert|Franz Schubert", "Brahms|Johannes Brahms", "Wagner|Richard Wagner", "Verdi|Giuseppe Verdi",
+        "Puccini|Giacomo Puccini", "Debussy|Claude Debussy", "Ravel|Maurice Ravel",
+        "Strauss|Johann Strauss|Richard Strauss", "Liszt|Franz Liszt", "Mendelssohn|Felix Mendelssohn",
+        "Mahler|Gustav Mahler", "Elgar|Edward Elgar", "Holst|Gustav Holst",
+        "Vaughan Williams|Ralph Vaughan Williams", "Purcell|Henry Purcell", "Britten|Benjamin Britten",
+        "Rachmaninoff|Rachmaninov|Sergei Rachmaninoff|Sergei Rachmaninov", "Stravinsky|Igor Stravinsky",
+        "Prokofiev|Sergei Prokofiev", "Shostakovich|Dmitri Shostakovich", "Dvorak|Antonin Dvorak",
+        "Grieg|Edvard Grieg"
       ],
       traps: {
         "Andrea Bocelli|Katherine Jenkins|Pavarotti": "Brilliant singer. Didn't write it, though."
       }
     },
     { id: "chocolate", emoji: "🍫", prompt: "Name a chocolate bar",
+      fit: [
+        "chocolate", "confectionery", "candy", "sweet", "bar", "brand", "snack", "wafer", "biscuit", "caramel",
+        "nougat", "toffee", "praline", "cocoa"
+      ],
       answers: [
         "Dairy Milk|Cadbury Dairy Milk", "Mars|Mars bar", "Snickers|Marathon", "Twix", "KitKat|Kit Kat", "Galaxy",
         "Bounty", "Milky Way", "Crunchie", "Flake", "Twirl", "Wispa", "Double Decker", "Boost", "Lion|Lion bar",
@@ -901,6 +1100,10 @@
       }
     },
     { id: "cereal", emoji: "🥣", prompt: "Name a breakfast cereal",
+      fit: [
+        "cereal", "breakfast", "brand", "oat", "oats", "cornflake", "cornflakes", "granola", "muesli", "porridge",
+        "wheat", "rice", "bran", "flakes"
+      ],
       answers: [
         "Cornflakes|Corn Flakes", "Weetabix", "Coco Pops|Cocoa Pops", "Rice Krispies|Rice Bubbles",
         "Frosties|Frosted Flakes", "Cheerios", "Shreddies", "Crunchy Nut|Crunchy Nut Cornflakes", "Special K",
@@ -914,7 +1117,7 @@
         "Toast|Bacon|Eggs": "That's breakfast. Not cereal. Read the bowl."
       }
     },
-    { id: "pokemon", emoji: "⚡", prompt: "Name a Pokémon from the original 151", closed: true,
+    { id: "pokemon", emoji: "👾", prompt: "Name a Pokémon from the original 151", closed: true,
       answers: [
         "Pikachu", "Charizard", "Bulbasaur", "Squirtle", "Charmander", "Eevee", "Mewtwo", "Mew", "Snorlax",
         "Jigglypuff", "Psyduck", "Gengar", "Meowth", "Magikarp", "Gyarados", "Dragonite", "Blastoise", "Venusaur",
@@ -940,20 +1143,29 @@
       }
     },
     { id: "footballers", emoji: "👟", prompt: "Name a famous footballer (past or present)",
+      fit: [
+        "footballer", "football", "soccer", "player", "striker", "midfielder", "defender", "goalkeeper", "forward",
+        "winger", "manager", "coach", "captain"
+      ],
       answers: [
-        "Lionel Messi|Messi", "Cristiano Ronaldo|Ronaldo|CR7", "Pele", "Diego Maradona|Maradona",
+        "Lionel Messi|Messi", "Cristiano Ronaldo|CR7", "Pele|Pelé",
+        "Ronaldo Nazario|Ronaldo Nazário|R9|Ronaldo Luis Nazario de Lima", "Diego Maradona|Maradona",
         "David Beckham|Beckham", "Wayne Rooney|Rooney", "Steven Gerrard|Gerrard", "Mohamed Salah|Salah|Mo Salah",
         "Harry Kane|Kane", "Jude Bellingham|Bellingham", "Erling Haaland|Haaland", "Kylian Mbappe|Mbappe", "Neymar",
         "Zinedine Zidane|Zidane", "Thierry Henry|Henry", "Ronaldinho", "Kaka", "Johan Cruyff|Cruyff",
         "Franz Beckenbauer|Beckenbauer", "George Best|Best", "Bobby Charlton", "Bobby Moore", "Gary Lineker|Lineker",
         "Alan Shearer|Shearer", "Michael Owen", "Frank Lampard|Lampard", "John Terry", "Rio Ferdinand",
         "Paul Scholes|Scholes", "Ryan Giggs|Giggs"
-      ],
-      traps: {
-        "Jurgen Klopp|Klopp|Pep Guardiola|Guardiola|Alex Ferguson|Arne Slot|Jose Mourinho|Mourinho": "That's a manager. The Master wants someone who actually kicks the ball."
-      }
+      ]
     },
     { id: "sea-creatures", emoji: "🐙", prompt: "Name a sea creature",
+      fit: [
+        "fish", "species", "genus", "marine", "sea", "ocean", "oceans", "whale", "shark", "crustacean", "mollusc",
+        "mollusk", "cephalopod", "jellyfish", "coral", "animal", "mammal", "eel", "ray", "seal", "turtle", "crab",
+        "lobster", "octopus", "squid", "starfish", "echinoderm", "invertebrate", "cetacean", "dolphin", "plankton",
+        "seabird", "saltwater", "reef", "sponge", "anemone", "cnidarian", "shellfish", "bivalve", "pinniped",
+        "sirenian"
+      ],
       answers: [
         "Shark", "Whale", "Dolphin", "Octopus", "Jellyfish", "Starfish|Sea star", "Crab", "Lobster", "Seal",
         "Turtle|Sea turtle", "Squid", "Clownfish", "Seahorse", "Stingray|Ray", "Eel", "Shrimp|Prawn", "Oyster",
@@ -962,10 +1174,15 @@
       ],
       traps: {
         "Mermaid|Kraken|Nemo|Spongebob": "Fictional. The Master has checked the whole ocean.",
-        "Goldfish|Piranha|Trout|Pike": "Freshwater. Wrong water, mate."
+        "Goldfish|Piranha": "Freshwater. Wrong water, mate."
       }
     },
     { id: "farm-animals", emoji: "🐄", prompt: "Name a farm animal",
+      fit: [
+        "animal", "livestock", "breed", "domesticated", "domestic", "poultry", "cattle", "sheep", "pig", "goat",
+        "horse", "chicken", "duck", "goose", "turkey", "mammal", "bird", "camelid", "bovine", "equine", "ovine",
+        "porcine", "farm", "fowl", "donkey", "llama", "alpaca", "ox", "oxen", "buffalo", "yak", "rabbit"
+      ],
       answers: [
         "Cow|Cattle", "Pig", "Sheep", "Chicken|Hen", "Horse", "Goat", "Duck", "Donkey", "Turkey", "Goose", "Llama",
         "Alpaca", "Rabbit", "Bull", "Lamb", "Rooster|Cockerel", "Pony", "Calf", "Ox|Oxen", "Mule", "Piglet",
@@ -977,6 +1194,10 @@
       }
     },
     { id: "supermarkets", emoji: "🛒", prompt: "Name a UK supermarket",
+      fit: [
+        "supermarket", "retailer", "retail", "grocery", "groceries", "grocer", "chain", "store", "shop", "company",
+        "cooperative", "co-operative", "hypermarket", "discount"
+      ],
       answers: [
         "Tesco", "Sainsburys", "Asda", "Aldi", "Lidl", "Morrisons", "Waitrose",
         "M&S|Marks and Spencer|Marks & Spencer|Marks and Sparks", "Co-op|Coop|The Co-op", "Iceland", "Ocado",
@@ -989,6 +1210,10 @@
       }
     },
     { id: "social-apps", emoji: "📱", prompt: "Name a social media app (past or present)",
+      fit: [
+        "app", "application", "social", "network", "networking", "platform", "service", "website", "software",
+        "messaging", "media", "microblogging", "video-sharing", "photo-sharing"
+      ],
       answers: [
         "Instagram|Insta", "TikTok", "Facebook", "Snapchat", "X|Twitter", "YouTube", "WhatsApp", "LinkedIn",
         "Reddit", "Pinterest", "Threads", "BeReal", "Tumblr", "Discord", "Telegram", "Twitch", "Bluesky", "Mastodon",
@@ -1000,6 +1225,12 @@
       }
     },
     { id: "clothing", emoji: "👕", prompt: "Name an item of clothing",
+      fit: [
+        "clothing", "garment", "clothes", "wear", "worn", "dress", "coat", "jacket", "shirt", "trousers", "skirt",
+        "hat", "headgear", "headwear", "footwear", "underwear", "apparel", "fashion", "accessory", "accessories",
+        "sleeve", "fabric", "knitwear", "outerwear", "sportswear", "swimwear", "nightwear", "costume", "uniform",
+        "glove", "scarf", "sock", "shoe", "boot", "trouser", "jumper", "sweater", "vest"
+      ],
       answers: [
         "T-shirt|Tee|T shirt", "Jeans", "Shirt", "Jumper|Sweater|Pullover", "Hoodie", "Dress", "Skirt", "Trousers",
         "Jacket", "Coat", "Socks", "Shorts", "Hat", "Scarf", "Gloves", "Pants|Underpants|Boxers|Knickers|Briefs",
@@ -1012,6 +1243,10 @@
       }
     },
     { id: "shoes", emoji: "👠", prompt: "Name a type of shoe",
+      fit: [
+        "shoe", "footwear", "boot", "sandal", "slipper", "trainer", "sneaker", "heel", "clog", "moccasin", "loafer",
+        "pump", "brogue", "flip-flop"
+      ],
       answers: [
         "Trainers|Sneakers|Runners", "Boots", "High heels|Heels", "Sandals", "Flip flops|Thongs", "Slippers",
         "Loafers", "Brogues", "Wellies|Wellington boots|Wellingtons|Rain boots", "Crocs", "Uggs|Ugg boots",
@@ -1024,6 +1259,9 @@
       }
     },
     { id: "cat-breeds", emoji: "🐱", prompt: "Name a breed of cat",
+      fit: [
+        "cat", "breed", "feline"
+      ],
       answers: [
         "Persian", "Siamese", "Maine Coon", "Bengal", "Sphynx|Sphinx", "Ragdoll", "British Shorthair",
         "Scottish Fold", "Russian Blue", "Abyssinian", "Burmese", "Birman", "Norwegian Forest", "Devon Rex",
@@ -1037,6 +1275,13 @@
       }
     },
     { id: "weather", emoji: "⛈️", prompt: "Name a type of weather",
+      fit: [
+        "weather", "meteorological", "meteorology", "precipitation", "wind", "storm", "rain", "snow", "cloud", "fog",
+        "phenomenon", "phenomena", "atmospheric", "atmosphere", "climate", "ice", "hail", "lightning", "thunder",
+        "thunderstorm", "sleet", "frost", "mist", "drizzle", "heat", "heatwave", "sunshine", "temperature",
+        "cyclone", "tornado", "hurricane", "typhoon", "monsoon", "blizzard", "drought", "rainbow", "dew", "smog",
+        "haze", "gale", "breeze", "squall"
+      ],
       answers: [
         "Rain", "Snow", "Sun|Sunshine|Sunny", "Wind|Windy", "Fog", "Hail", "Thunder", "Lightning", "Storm",
         "Cloud|Cloudy", "Drizzle", "Sleet", "Frost", "Mist", "Hurricane", "Tornado", "Blizzard", "Heatwave",
@@ -1049,6 +1294,11 @@
       }
     },
     { id: "car-parts", emoji: "🔧", prompt: "Name a part of a car",
+      fit: [
+        "car", "vehicle", "automobile", "automotive", "engine", "component", "part", "device", "system", "wheel",
+        "brake", "tyre", "tire", "motor", "mechanism", "assembly", "seat", "window", "light", "mirror", "pedal",
+        "gear", "transmission", "battery", "steering"
+      ],
       answers: [
         "Wheel", "Engine", "Steering wheel", "Tyre|Tire", "Brakes|Brake", "Windscreen|Windshield", "Seat", "Door",
         "Headlights|Headlight", "Bonnet|Hood", "Boot|Trunk", "Bumper", "Battery", "Exhaust",
@@ -1059,6 +1309,11 @@
       ]
     },
     { id: "kitchen", emoji: "🥄", prompt: "Name a kitchen utensil or bit of cookware",
+      fit: [
+        "kitchen", "cookware", "utensil", "cooking", "cook", "tool", "pan", "pot", "knife", "knives", "appliance",
+        "device", "implement", "container", "dish", "bowl", "spoon", "food", "kitchenware", "bakeware", "cutlery",
+        "vessel", "grater", "whisk", "sieve", "colander", "oven", "kettle", "baking", "tableware"
+      ],
       answers: [
         "Spoon", "Fork", "Knife", "Spatula", "Whisk", "Ladle", "Frying pan|Pan|Skillet", "Saucepan", "Tongs",
         "Peeler|Potato peeler", "Grater|Cheese grater", "Colander", "Sieve", "Rolling pin",
@@ -1069,6 +1324,7 @@
       ]
     },
     { id: "rhymes-day", emoji: "🌞", prompt: "Name a word that rhymes with DAY", exact: true,
+      rule: { re: "(ay|ey|eigh|ae|et|ok|é|ée)s?$", text: "That doesn't rhyme with DAY. Say them both out loud." },
       answers: [
         "Say", "Play", "May", "Way", "Hey", "Stay", "Pay", "Bay", "Hay", "Ray", "Grey|Gray", "Okay|OK", "Away",
         "Today", "Pray|Prey", "Tray", "Clay", "Spray", "Sway", "Weigh", "Lay", "Slay", "Fray", "Stray", "Bray",
@@ -1092,6 +1348,10 @@
       }
     },
     { id: "fictional-wizards", emoji: "🪄", prompt: "Name a fictional wizard, witch or sorcerer",
+      fit: [
+        "wizard", "witch", "sorcerer", "sorceress", "magician", "mage", "warlock", "enchanter", "enchantress",
+        "character", "fictional", "magic", "magical", "necromancer", "druid", "conjurer"
+      ],
       answers: [
         "Gandalf", "Harry Potter|Harry", "Dumbledore|Albus Dumbledore", "Merlin", "Hermione|Hermione Granger",
         "Voldemort", "Ron Weasley|Ron", "Saruman", "Doctor Strange", "Snape|Severus Snape", "Rincewind",
@@ -1105,11 +1365,14 @@
       }
     },
     { id: "christmas-songs", emoji: "🎄", prompt: "Name a Christmas song", day: "2026-12-26",
+      fit: [
+        "song", "single", "carol", "hymn", "christmas", "music", "album", "track", "ballad", "recording", "lullaby"
+      ],
       answers: [
         "All I Want for Christmas Is You", "Last Christmas", "Jingle Bells", "Fairytale of New York", "Silent Night",
         "Rudolph the Red-Nosed Reindeer|Rudolph", "Do They Know It's Christmas", "Merry Christmas Everyone",
-        "White Christmas", "Merry Xmas Everybody", "Driving Home for Christmas", "Jingle Bell Rock",
-        "Santa Claus Is Coming to Town", "Let It Snow", "Feliz Navidad", "Step into Christmas",
+        "White Christmas", "Merry Xmas Everybody|Merry Christmas Everybody", "Driving Home for Christmas",
+        "Jingle Bell Rock", "Santa Claus Is Coming to Town", "Let It Snow", "Feliz Navidad", "Step into Christmas",
         "Wonderful Christmastime", "Rockin' Around the Christmas Tree", "Frosty the Snowman",
         "I Wish It Could Be Christmas Everyday", "Mistletoe and Wine", "Stay Another Day", "Walking in the Air",
         "Away in a Manger", "O Come All Ye Faithful", "Hark the Herald Angels Sing", "Deck the Halls",
@@ -1118,6 +1381,11 @@
       ]
     },
     { id: "city-ends-a", emoji: "🏙️", prompt: "Name a city that ends with the letter A", day: "2026-12-26",
+      rule: { re: "a$", text: "It has to END with the letter A." },
+      fit: [
+        "city", "cities", "town", "capital", "municipality", "metropolis", "port", "settlement", "commune",
+        "prefecture", "county", "urban", "metropolitan", "village", "borough", "district"
+      ],
       answers: [
         "Barcelona", "Vienna", "Atlanta", "Sofia", "Valencia", "Jakarta", "Havana", "Lima", "Riga", "Geneva",
         "Philadelphia", "Osaka", "Manila", "Canberra", "Casablanca", "Ankara", "Accra", "Doha", "Malaga", "Granada",
@@ -1128,7 +1396,7 @@
         "Madrid|Paris|London|Rome": "Look at the last letter. Slowly. With your eyes."
       }
     },
-    { id: "z-countries", emoji: "🇿", prompt: "Name a country with the letter Z in its name", day: "2026-12-26", closed: true,
+    { id: "z-countries", emoji: "💤", prompt: "Name a country with the letter Z in its name", day: "2026-12-26", closed: true,
       answers: [
         "Brazil", "New Zealand", "Switzerland", "Zimbabwe", "Zambia", "Venezuela", "Belize", "Kazakhstan",
         "Mozambique", "Tanzania", "Czech Republic|Czechia", "Azerbaijan", "Uzbekistan", "Kyrgyzstan",
@@ -1141,10 +1409,10 @@
     },
     { id: "four-letter-countries", emoji: "4️⃣", prompt: "Name a country with a four-letter name", day: "2026-12-26", closed: true,
       answers: [
-        "Peru", "Cuba", "Iran", "Iraq", "Chad", "Fiji", "Mali", "Oman", "Laos", "Togo"
+        "Peru", "Cuba", "Iran", "Iraq", "Chad", "Fiji", "Mali", "Oman", "Laos", "Togo", "Eire|Éire", "Niue"
       ],
       traps: {
-        "Guam|Niue|Bali|Java": "Not an independent country. Nice try, globetrotter.",
+        "Guam|Bali|Java": "Not an independent country. Nice try, globetrotter.",
         "Wales|Spain|Italy|China": "Count the letters. The Master can wait. (He can't.)"
       }
     },
@@ -1165,6 +1433,11 @@
       ]
     },
     { id: "uniform-jobs", emoji: "👮", prompt: "Name a job where you wear a uniform", day: "2026-12-26",
+      fit: [
+        "occupation", "job", "profession", "professional", "worker", "person", "people", "employee", "trade",
+        "tradesperson", "tradesman", "career", "practitioner", "specialist", "officer", "official", "role",
+        "craftsman", "craftsperson", "artisan", "operator", "technician", "service", "staff", "crew", "member"
+      ],
       answers: [
         "Police officer|Police|Policeman|Policewoman", "Nurse", "Firefighter|Fireman", "Soldier", "Pilot", "Chef",
         "Security guard", "Postman|Postal worker|Postwoman", "Flight attendant|Air hostess|Cabin crew|Steward",
@@ -1174,6 +1447,7 @@
       ]
     },
     { id: "ology", emoji: "🎓", prompt: "Name a word that ends in -OLOGY", day: "2026-12-26",
+      rule: { re: "ology$", text: "It has to end in -OLOGY." },
       answers: [
         "Biology", "Psychology", "Sociology", "Geology", "Technology", "Theology", "Archaeology", "Astrology",
         "Zoology", "Ecology", "Anthropology", "Criminology", "Mythology", "Meteorology", "Cardiology", "Neurology",
@@ -1190,6 +1464,11 @@
       ]
     },
     { id: "number-films", emoji: "🎬", prompt: "Name a film with a number in its title", day: "2026-12-27",
+      rule: { re: "[0-9]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand|million|billion|first|second|third|fifth|dozen|zero|half|double|triple|single", text: "There's no number in that title. The Master counted." },
+      fit: [
+        "film", "movie", "picture", "motion picture", "comedy", "drama", "thriller", "animated", "documentary",
+        "musical", "western", "horror"
+      ],
       answers: [
         "101 Dalmatians", "Oceans Eleven|Ocean's 11", "2001 A Space Odyssey|2001", "1917", "300",
         "10 Things I Hate About You", "21 Jump Street", "The Sixth Sense", "Se7en|Seven", "50 First Dates",
@@ -1201,6 +1480,12 @@
       ]
     },
     { id: "striped-animals", emoji: "🦓", prompt: "Name an animal with stripes", day: "2026-12-27",
+      fit: [
+        "animal", "species", "genus", "mammal", "fish", "bird", "insect", "reptile", "snake", "amphibian", "breed",
+        "cat", "dog", "horse", "bee", "wasp", "lemur", "skunk", "badger", "raccoon", "chipmunk", "tiger", "zebra",
+        "beetle", "moth", "butterfly", "caterpillar", "larva", "spider", "lizard", "frog", "eel", "shark",
+        "antelope", "okapi", "bongo", "hyena", "numbat", "tapir", "squirrel", "invertebrate", "subspecies"
+      ],
       answers: [
         "Zebra", "Tiger", "Bee|Bumblebee", "Skunk", "Raccoon", "Wasp", "Badger", "Clownfish", "Chipmunk", "Okapi",
         "Ring-tailed lemur|Lemur", "Tabby cat|Cat", "Zebrafish", "Striped hyena|Hyena", "Bongo", "Kudu", "Numbat",
@@ -1217,7 +1502,17 @@
         "Hi-vis jacket|Hi-vis", "Big Bird", "Tweety", "Yellow Submarine"
       ]
     },
-    { id: "scousers", emoji: "🎸", prompt: "Name a famous person from Liverpool", day: "2026-12-27",
+    { id: "scousers", emoji: "🎸", prompt: "Name a famous Scouser (born or raised on Merseyside)", day: "2026-12-27",
+      fit: [
+        "actor", "actress", "singer", "musician", "footballer", "comedian", "writer", "author", "presenter",
+        "broadcaster", "politician", "entertainer", "personality", "player", "boxer", "athlete", "artist", "poet",
+        "playwright", "novelist", "songwriter", "rapper", "dancer", "model", "director", "producer", "journalist",
+        "businessman", "businesswoman", "entrepreneur", "chef", "scientist", "engineer", "inventor", "monarch",
+        "king", "queen", "prince", "princess", "lawyer", "activist", "born", "person", "people", "cyclist", "diver",
+        "golfer", "swimmer", "driver", "jockey", "magician", "designer", "drummer", "guitarist", "vocalist", "band",
+        "manager", "coach", "economist", "philosopher", "astronaut", "explorer", "mathematician", "physicist",
+        "chemist", "illustrator", "cartoonist"
+      ],
       answers: [
         "Paul McCartney", "John Lennon", "Ringo Starr", "George Harrison", "Cilla Black", "Wayne Rooney",
         "Steven Gerrard", "Jamie Carragher", "Trent Alexander-Arnold|Trent", "Jodie Comer",
@@ -1227,7 +1522,7 @@
         "Ian McCulloch", "Liz McClarnon", "Jamie Webster", "Frank Cottrell-Boyce", "Tony Bellew", "Dixie Dean"
       ],
       traps: {
-        "Jurgen Klopp|Klopp|Mo Salah|Salah|Arne Slot": "An honorary Scouser, maybe. Born there? No. The Master checks birth certificates."
+        "Jurgen Klopp|Klopp|Mo Salah|Salah|Arne Slot": "An honorary Scouser, maybe. Born or raised on Merseyside? No. The Master checked."
       }
     },
     { id: "scared-of", emoji: "😱", prompt: "Name something people are scared of", day: "2026-12-27",
@@ -1250,6 +1545,10 @@
       ]
     },
     { id: "hospital-tv", emoji: "🏥", prompt: "Name a TV show set in a hospital", day: "2026-12-27",
+      fit: [
+        "television", "tv", "series", "drama", "show", "sitcom", "soap", "programme", "program", "miniseries",
+        "comedy"
+      ],
       answers: [
         "Grey's Anatomy|Greys Anatomy", "Casualty", "Holby City", "ER", "Scrubs", "House|House MD",
         "The Good Doctor", "Chicago Med", "MASH|M*A*S*H", "New Amsterdam", "This Is Going to Hurt", "The Knick",
@@ -1265,7 +1564,10 @@
         "Wheelbarrow", "Tram", "Office chair", "Van", "Aeroplane|Plane", "Tricycle|Trike", "Unicycle", "Caravan",
         "Rollerblades", "Go-kart|Go kart", "Quad bike", "Segway", "Tank", "Lawnmower", "Hoverboard", "Forklift",
         "Hospital bed"
-      ]
+      ],
+      traps: {
+        "Car|Cars|Automobile|Motor car|Motorcar|Taxi|Cab|Limo|Limousine|SUV|Jeep": "That IS a car. Read the question again. Slowly."
+      }
     },
     { id: "duos", emoji: "👯", prompt: "Name a famous duo", day: "2026-12-28",
       answers: [
@@ -1296,6 +1598,16 @@
       ]
     },
     { id: "famous-toms", emoji: "🎭", prompt: "Name a famous person called Tom", day: "2026-12-28",
+      fit: [
+        "actor", "actress", "singer", "musician", "footballer", "comedian", "writer", "author", "presenter",
+        "broadcaster", "politician", "entertainer", "personality", "player", "boxer", "athlete", "artist", "poet",
+        "playwright", "novelist", "songwriter", "rapper", "dancer", "model", "director", "producer", "journalist",
+        "businessman", "businesswoman", "entrepreneur", "chef", "scientist", "engineer", "inventor", "monarch",
+        "king", "queen", "prince", "princess", "lawyer", "activist", "born", "person", "people", "cyclist", "diver",
+        "golfer", "swimmer", "driver", "jockey", "magician", "designer", "drummer", "guitarist", "vocalist", "band",
+        "manager", "coach", "economist", "philosopher", "astronaut", "explorer", "mathematician", "physicist",
+        "chemist", "illustrator", "cartoonist"
+      ],
       answers: [
         "Tom Hanks", "Tom Cruise", "Tom Holland", "Tom Hardy", "Tom Jones", "Tom Daley", "Tom Brady",
         "Tom Hiddleston", "Tom Felton", "Tom Kerridge", "Tom Grennan", "Tom Selleck", "Tom Ford", "Tom Petty",
@@ -1308,6 +1620,11 @@
       }
     },
     { id: "furniture", emoji: "🛋️", prompt: "Name a piece of furniture", day: "2026-12-28",
+      fit: [
+        "furniture", "chair", "table", "seat", "seating", "bed", "cabinet", "desk", "sofa", "couch", "stool",
+        "bench", "shelf", "shelves", "shelving", "wardrobe", "cupboard", "storage", "dresser", "chest", "ottoman",
+        "furnishing", "headboard", "bookcase", "sideboard"
+      ],
       answers: [
         "Chair", "Table", "Sofa|Couch|Settee", "Bed", "Wardrobe", "Desk", "Bookshelf|Bookcase",
         "Chest of drawers|Drawers", "Stool", "Bench", "Armchair", "Coffee table", "Dining table", "Cupboard",
@@ -1325,6 +1642,7 @@
       ]
     },
     { id: "double-o", emoji: "👀", prompt: "Name a word with a double O in it", day: "2026-12-28", exact: true,
+      rule: { re: "oo", text: "It needs a double O in it." },
       answers: [
         "Book", "Moon", "Food", "Door", "Good", "Look", "Cool", "School", "Room", "Pool", "Floor", "Foot", "Wood",
         "Blood", "Boot", "Tooth", "Spoon", "Soon", "Zoo", "Too", "Goose", "Balloon", "Cookie", "Noodle", "Shampoo",
@@ -1349,8 +1667,12 @@
       ]
     },
     { id: "london-landmarks", emoji: "🎡", prompt: "Name a London landmark", day: "2026-12-29",
+      fit: [
+        "london", "westminster", "greenwich", "southwark", "camden", "kensington", "lambeth", "chelsea", "hackney",
+        "islington", "thames", "richmond", "wembley", "mayfair", "soho", "whitehall"
+      ],
       answers: [
-        "Big Ben", "London Eye", "Tower Bridge", "Buckingham Palace", "Tower of London", "The Shard",
+        "Big Ben|Elizabeth Tower", "London Eye", "Tower Bridge", "Buckingham Palace", "Tower of London", "The Shard",
         "St Paul's Cathedral|St Pauls", "Westminster Abbey", "Trafalgar Square", "Houses of Parliament|Parliament",
         "Piccadilly Circus", "Nelson's Column", "Hyde Park", "Covent Garden", "The Gherkin",
         "Natural History Museum", "British Museum", "Kew Gardens", "The O2|O2 Arena|Millennium Dome",
@@ -1376,6 +1698,10 @@
       }
     },
     { id: "trainer-brands", emoji: "👟", prompt: "Name a brand of trainers", day: "2026-12-29",
+      fit: [
+        "brand", "company", "manufacturer", "footwear", "shoe", "sportswear", "clothing", "apparel", "sneaker",
+        "trainer", "corporation", "retailer", "athletic", "multinational"
+      ],
       answers: [
         "Nike", "Adidas", "Puma", "New Balance", "Reebok", "Converse", "Vans", "Asics", "Skechers", "Fila",
         "Under Armour", "Hoka", "On|On Running", "Salomon", "Saucony", "Brooks", "Mizuno", "Lacoste", "Veja",
@@ -1384,13 +1710,19 @@
       ]
     },
     { id: "famous-ships", emoji: "🚢", prompt: "Name a famous ship", day: "2026-12-29",
+      fit: [
+        "ship", "vessel", "boat", "liner", "battleship", "warship", "frigate", "yacht", "schooner", "galleon",
+        "steamship", "submarine", "cruise", "carrier", "ferry", "barque", "clipper", "ark", "sloop", "brig",
+        "carrack", "caravel", "tanker", "icebreaker", "destroyer", "cruiser", "flagship", "steamer", "longship",
+        "trireme", "shipwreck", "wreck", "lifeboat"
+      ],
       answers: [
-        "Titanic", "Mayflower", "Queen Mary", "HMS Victory|Victory", "Mary Rose", "Cutty Sark", "Black Pearl",
-        "Santa Maria", "Bismarck", "Lusitania", "Endurance", "HMS Beagle|Beagle", "HMS Bounty|Bounty",
-        "Noah's Ark|The Ark", "Golden Hind", "QE2|Queen Elizabeth 2", "Endeavour", "Mary Celeste|Marie Celeste",
-        "Flying Dutchman", "Costa Concordia", "Ever Given", "Exxon Valdez", "Yamato", "Graf Spee", "HMS Belfast",
-        "Britannia|Royal Yacht Britannia", "Pequod", "Argo", "Icon of the Seas",
-        "Boaty McBoatface|RRS Sir David Attenborough"
+        "Titanic|RMS Titanic", "Mayflower", "Queen Mary", "HMS Victory|Victory", "Mary Rose", "Cutty Sark",
+        "Black Pearl", "Santa Maria", "Bismarck", "Lusitania|RMS Lusitania", "Endurance", "HMS Beagle|Beagle",
+        "HMS Bounty|Bounty", "Noah's Ark|The Ark", "Golden Hind", "QE2|Queen Elizabeth 2", "Endeavour",
+        "Mary Celeste|Marie Celeste", "Flying Dutchman", "Costa Concordia", "Ever Given", "Exxon Valdez", "Yamato",
+        "Graf Spee", "HMS Belfast", "Britannia|Royal Yacht Britannia", "Pequod", "Argo", "Icon of the Seas",
+        "RRS Sir David Attenborough|Sir David Attenborough", "Boaty McBoatface"
       ],
       traps: {
         "Enterprise|Millennium Falcon": "That's a spaceship. Wrong ocean entirely."
@@ -1405,6 +1737,16 @@
       ]
     },
     { id: "famous-harrys", emoji: "👑", prompt: "Name a famous Harry (real or fictional)", day: "2026-12-29",
+      fit: [
+        "actor", "actress", "singer", "musician", "footballer", "comedian", "writer", "author", "presenter",
+        "broadcaster", "politician", "entertainer", "personality", "player", "boxer", "athlete", "artist", "poet",
+        "playwright", "novelist", "songwriter", "rapper", "dancer", "model", "director", "producer", "journalist",
+        "businessman", "businesswoman", "entrepreneur", "chef", "scientist", "engineer", "inventor", "monarch",
+        "king", "queen", "prince", "princess", "lawyer", "activist", "born", "person", "people", "cyclist", "diver",
+        "golfer", "swimmer", "driver", "jockey", "magician", "designer", "drummer", "guitarist", "vocalist", "band",
+        "manager", "coach", "economist", "philosopher", "astronaut", "explorer", "mathematician", "physicist",
+        "chemist", "illustrator", "cartoonist", "character", "fictional", "wizard", "film", "series"
+      ],
       answers: [
         "Harry Styles", "Harry Potter", "Harry Kane", "Prince Harry", "Harry Houdini|Houdini", "Harry Redknapp",
         "Harry Hill", "Harry Maguire", "Harry Enfield", "Harry Belafonte", "Harry Truman|Harry S Truman",
@@ -1415,6 +1757,10 @@
       ]
     },
     { id: "olympic-sports", emoji: "🏅", prompt: "Name an Olympic sport (summer or winter)", day: "2026-12-30",
+      fit: [
+        "sport", "olympic", "olympics", "game", "discipline", "event", "athletic", "athletics", "racing",
+        "martial art", "combat sport", "team"
+      ],
       answers: [
         "Athletics", "Swimming", "Gymnastics", "Rowing", "Cycling", "Boxing", "Football", "Tennis", "Basketball",
         "Diving", "Sailing", "Hockey", "Judo", "Fencing", "Archery", "Taekwondo", "Wrestling", "Volleyball",
@@ -1424,10 +1770,11 @@
         "Figure skating|Ice skating", "Snowboarding", "Skiing"
       ],
       traps: {
-        "Darts|Snooker|Cricket": "Not at the Olympics. Yet. The Master is lobbying for darts."
+        "Darts|Snooker": "Not at the Olympics. The Master is lobbying for darts."
       }
     },
     { id: "x-words", emoji: "❌", prompt: "Name a word that contains the letter X", day: "2026-12-30", exact: true,
+      rule: { re: "x", text: "It needs the letter X in it." },
       answers: [
         "Box", "Fox", "Six", "Taxi", "Mix", "Fix", "Wax", "Next", "Text", "Tax", "Exit", "Extra", "Exam", "Example",
         "Xylophone", "X-ray", "Oxygen", "Relax", "Index", "Toxic", "Mexico", "Saxophone", "Boxing", "Excellent",
@@ -1435,6 +1782,11 @@
       ]
     },
     { id: "toolbox", emoji: "🧰", prompt: "Name something you'd find in a toolbox", day: "2026-12-30",
+      fit: [
+        "tool", "device", "implement", "hardware", "fastener", "screw", "nail", "instrument", "equipment", "utensil",
+        "hand tool", "power tool", "measuring", "adhesive", "tape", "wrench", "spanner", "hammer", "saw", "drill",
+        "pliers", "chisel", "file", "clamp"
+      ],
       answers: [
         "Hammer", "Screwdriver", "Spanner|Wrench", "Pliers", "Tape measure", "Nails", "Screws", "Saw|Hacksaw",
         "Drill", "Allen key", "Spirit level|Level", "Stanley knife|Utility knife", "Duct tape|Gaffer tape|Tape",
@@ -1452,6 +1804,10 @@
       ]
     },
     { id: "cartoons", emoji: "📺", prompt: "Name a cartoon character", day: "2026-12-30",
+      fit: [
+        "character", "cartoon", "animated", "animation", "fictional", "comic", "mascot", "series", "anime", "manga",
+        "strip"
+      ],
       answers: [
         "Mickey Mouse", "Bugs Bunny", "SpongeBob|SpongeBob SquarePants", "Homer Simpson|Homer",
         "Scooby-Doo|Scooby Doo", "Tom", "Jerry", "Donald Duck", "Bart Simpson|Bart", "Peppa Pig", "Shrek", "Pikachu",
@@ -1461,6 +1817,10 @@
       ]
     },
     { id: "famous-paintings", emoji: "🖼️", prompt: "Name a famous painting", day: "2026-12-30",
+      fit: [
+        "painting", "paintings", "portrait", "artwork", "art", "painted", "canvas", "fresco", "mural", "triptych",
+        "masterpiece", "work", "oil", "tempera", "watercolour", "watercolor", "panel", "series", "print", "woodblock"
+      ],
       answers: [
         "Mona Lisa", "The Starry Night|Starry Night", "The Scream", "The Last Supper", "Girl with a Pearl Earring",
         "Sunflowers", "The Birth of Venus", "Guernica", "Water Lilies", "The Persistence of Memory|Melting clocks",
@@ -1484,6 +1844,10 @@
       ]
     },
     { id: "seaside-towns", emoji: "🎢", prompt: "Name a seaside town in the UK", day: "2026-12-30",
+      fit: [
+        "town", "city", "village", "resort", "seaside", "coastal", "coast", "port", "harbour", "harbor", "borough",
+        "parish", "settlement", "bay"
+      ],
       answers: [
         "Blackpool", "Brighton", "Bournemouth", "Scarborough", "Whitby", "Skegness", "Margate",
         "Southend|Southend-on-Sea", "Newquay", "Weymouth", "Torquay", "St Ives", "Great Yarmouth", "Llandudno",
@@ -1502,20 +1866,33 @@
         "Fairy lights|Christmas lights", "Electric blanket"
       ]
     },
-    { id: "place-dishes", emoji: "🌍", prompt: "Name a dish named after a place", day: "2026-12-31",
+    { id: "place-dishes", emoji: "🌍", prompt: "Name a food or drink named after a place", day: "2026-12-31",
+      fit: [
+        "dish", "food", "cuisine", "cake", "pudding", "pastry", "sauce", "sausage", "cheese", "bread", "soup",
+        "stew", "drink", "wine", "cocktail", "dessert", "snack", "biscuit", "pie", "tart", "sandwich", "meal",
+        "recipe", "ingredient", "vegetable", "mustard", "delicacy", "confectionery", "beverage", "spirit", "beer",
+        "ale", "condiment", "noodle", "curry", "salad", "bun", "chocolate", "sweet", "candy", "egg", "chicken",
+        "beef", "pork", "lamb", "fish", "rice", "pasta"
+      ],
       answers: [
         "Spaghetti Bolognese|Bolognese", "Yorkshire pudding", "Bakewell tart", "Cornish pasty", "Hamburger|Burger",
         "Frankfurter", "Champagne", "Cheddar", "Brie", "Parmesan", "Peking duck", "Chicken Kiev",
         "Black Forest gateau", "Eccles cake", "Lancashire hotpot", "Scotch egg", "Danish pastry", "Brussels sprouts",
         "Swiss roll", "Jaffa cakes", "Buffalo wings", "Welsh rarebit", "Eton mess", "Worcestershire sauce",
-        "Dijon mustard", "Neapolitan ice cream", "Margherita pizza", "Turkish delight", "Victoria sponge",
-        "Manhattan|Manhattan clam chowder", "Philly cheesesteak", "Bombay mix", "Singapore noodles"
+        "Dijon mustard", "Neapolitan ice cream", "Turkish delight", "Manhattan|Manhattan clam chowder",
+        "Philly cheesesteak", "Bombay mix", "Singapore noodles"
       ],
       traps: {
-        "Lasagne|Pizza|Chips|Sushi": "Delicious. Not named after a place. The Master is hungry and annoyed."
+        "Lasagne|Pizza|Chips|Sushi": "Delicious. Not named after a place. The Master is hungry and annoyed.",
+        "Victoria sponge|Margherita|Margherita pizza|Eggs Benedict": "Named after a person, not a place. The Master knows his history."
       }
     },
     { id: "university-subjects", emoji: "📚", prompt: "Name a subject you can study at university", day: "2026-12-31",
+      fit: [
+        "study", "studies", "discipline", "science", "sciences", "field", "academic", "branch", "subject", "art",
+        "arts", "engineering", "theory", "practice", "profession", "humanities", "degree", "education", "research",
+        "knowledge", "medicine", "law", "philosophy", "language", "literature", "history", "mathematics"
+      ],
       answers: [
         "Business|Business Studies", "Law", "Medicine", "Psychology", "English|English Literature", "History",
         "Maths|Mathematics", "Economics", "Computer Science", "Engineering", "Nursing", "Biology", "Chemistry",

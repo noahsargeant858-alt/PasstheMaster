@@ -1,6 +1,6 @@
 /* ============ PassTheMaster — pixel art theme ============ */
-@font-face { font-family: "Press Start 2P"; src: url("../fonts/PressStart2P.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "VT323"; src: url("../fonts/VT323.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Press Start 2P"; src: url("../fonts/PressStart2P.woff2") format("woff2"), url("../fonts/PressStart2P.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "VT323"; src: url("../fonts/VT323.woff2") format("woff2"), url("../fonts/VT323.ttf") format("truetype"); font-display: swap; }
 
 :root {
   --bg: #140a2b;
@@ -91,7 +91,7 @@ button, input { font: inherit; color: inherit; }
   caret-color: var(--gold);
 }
 .px-input:focus { box-shadow: inset 0 0 0 var(--px) var(--gold); }
-.px-input::placeholder { color: #5f4a91; }
+.px-input::placeholder { color: #8f7cc4; }
 
 /* ---------- header ---------- */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -101,7 +101,7 @@ button, input { font: inherit; color: inherit; }
 .brand .b1 { color: var(--cyan); }
 .brand .b2 { color: var(--ink); font-size: 11px; margin: 0 4px; }
 .brand .b3 { color: var(--gold); }
-.puzzle-no { font-family: var(--pixel); font-size: 8px; color: var(--dim); margin-top: 6px; letter-spacing: 1px; }
+.puzzle-no { font-family: var(--pixel); font-size: 10px; color: var(--dim); margin-top: 6px; letter-spacing: 1px; }
 .puzzle-no.practice { color: var(--cyan); }
 
 /* ---------- scene ---------- */
@@ -128,9 +128,9 @@ button, input { font: inherit; color: inherit; }
   background-size: 192px 16px; background-repeat: repeat-x; filter: drop-shadow(0 0 8px rgba(255,159,28,.8)); animation: flame .45s steps(2) infinite; }
 @keyframes flame { 50% { transform: translateY(-2px); filter: drop-shadow(0 0 12px rgba(255,77,94,.8)) hue-rotate(-20deg); } }
 
-.hud { position: absolute; left: 12px; top: 10px; z-index: 6; font-family: var(--pixel); font-size: 9px; color: var(--dim); line-height: 1.8; text-shadow: 2px 2px 0 var(--black); }
+.hud { position: absolute; left: 12px; top: 10px; z-index: 6; font-family: var(--pixel); font-size: 10px; color: var(--dim); line-height: 1.8; text-shadow: 2px 2px 0 var(--black); }
 .hud b { color: var(--gold); font-weight: normal; font-size: 16px; margin-left: 4px; }
-.hud .best b { color: var(--cyan); font-size: 10px; }
+.hud .best b { color: var(--cyan); font-size: 12px; }
 .hud.bump b { animation: bump .4s steps(4); display: inline-block; }
 @keyframes bump { 40% { transform: scale(1.8); color: #fff; } }
 
@@ -140,7 +140,7 @@ button, input { font: inherit; color: inherit; }
   flex: 0 0 var(--tile); height: 36px; position: relative;
   background: #2e2160;
   box-shadow: inset 0 0 0 2px var(--black), inset 3px 3px 0 #4a3a8e, inset -3px -3px 0 #1f1548;
-  font-family: var(--pixel); font-size: 8px; color: #6a58a8; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+  font-family: var(--pixel); font-size: 10px; color: #8a78c8; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
 }
 .strip li.done { background: var(--gold2); color: var(--black); box-shadow: inset 0 0 0 2px var(--black), inset 3px 3px 0 var(--gold), inset -3px -3px 0 #b3600a; }
 .strip li.failed { background: var(--red2); color: #ffd0d5; box-shadow: inset 0 0 0 2px var(--black), inset 3px 3px 0 var(--red), inset -3px -3px 0 #6b0a17; }
@@ -253,7 +253,7 @@ button, input { font: inherit; color: inherit; }
 .card.flip { animation: flip .18s steps(4); }
 @keyframes flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 .card.mine { background: var(--cyan); }
-.card.hit { background: var(--red); color: #fff; animation: hit .12s steps(2) 8; box-shadow: inset 0 0 0 3px var(--black), 0 0 18px 4px rgba(255,77,94,.7); z-index: 2; }
+.card.hit { background: var(--red); color: var(--black); animation: hit .12s steps(2) 8; box-shadow: inset 0 0 0 3px var(--black), 0 0 18px 4px rgba(255,77,94,.7); z-index: 2; }
 @keyframes hit { 50% { transform: scale(1.12) rotate(-3deg); background: #fff; color: var(--red); } }
 .card.safe { background: var(--green); }
 .next-row { display: flex; gap: 8px; margin-top: 16px; }
@@ -261,7 +261,7 @@ button, input { font: inherit; color: inherit; }
 .verdict { font-family: var(--pixel); font-size: 13px; margin: 14px 0 0; line-height: 1.6; }
 .verdict.good { color: var(--green); }
 .verdict.bad { color: var(--red); }
-.fuzzy-note { font-size: 18px; color: var(--dim); margin-top: -6px; margin-bottom: 10px; }
+.fuzzy-note { font-size: 18px; color: var(--dim); margin: 8px 0 4px; }
 
 /* ---------- end screen ---------- */
 .end-title { font-family: var(--pixel); font-size: 18px; text-align: center; line-height: 1.5; margin: 4px 0 6px; text-shadow: 3px 3px 0 var(--black); }
@@ -271,11 +271,11 @@ button, input { font: inherit; color: inherit; }
 .grid-share { text-align: center; font-size: 26px; letter-spacing: 2px; margin-bottom: 14px; }
 .recap { list-style: none; padding: 0; margin: 0 0 14px; }
 .recap li { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 2px dashed #4a347f; font-size: 20px; }
-.recap .n { font-family: var(--pixel); font-size: 9px; color: var(--dim); }
+.recap .n { font-family: var(--pixel); font-size: 10px; color: var(--dim); }
 .recap .q { color: var(--dim); font-size: 18px; }
 .recap .a { color: var(--ink); }
-.recap .r { font-family: var(--pixel); font-size: 9px; }
-.recap .r.ok { color: var(--green); } .recap .r.bad { color: var(--red); } .recap .r.na { color: #5f4a91; }
+.recap .r { font-family: var(--pixel); font-size: 10px; }
+.recap .r.ok { color: var(--green); } .recap .r.bad { color: var(--red); } .recap .r.na { color: var(--dim); }
 .could { font-size: 19px; color: var(--dim); margin: -4px 0 14px; }
 .could b { color: var(--green); font-weight: normal; }
 .countdown { text-align: center; font-family: var(--pixel); font-size: 10px; color: var(--dim); margin-top: 16px; line-height: 2; }
@@ -321,7 +321,7 @@ button, input { font: inherit; color: inherit; }
 .stats-grid b { display: block; font-family: var(--pixel); font-size: 18px; color: var(--cyan); font-weight: normal; margin-bottom: 6px; }
 .stats-grid span { font-size: 16px; color: var(--dim); }
 .dist { display: grid; gap: 4px; }
-.dist .row { display: grid; grid-template-columns: 26px 1fr; gap: 6px; align-items: center; font-family: var(--pixel); font-size: 8px; color: var(--dim); }
+.dist .row { display: grid; grid-template-columns: 26px 1fr; gap: 6px; align-items: center; font-family: var(--pixel); font-size: 10px; color: var(--dim); }
 .dist .bar { height: 16px; min-width: 22px; background: var(--panel2); color: var(--ink); text-align: right; padding: 4px 4px 0; box-shadow: inset 0 0 0 2px var(--black); }
 .dist .bar.hl { background: var(--gold2); color: var(--black); }
 
@@ -329,7 +329,7 @@ button, input { font: inherit; color: inherit; }
   font-family: var(--pixel); font-size: 10px; padding: 12px 14px 10px; box-shadow: inset 0 0 0 3px var(--black); opacity: 0; pointer-events: none; z-index: 80; transition: opacity .2s steps(2); }
 .toast.show { opacity: 1; }
 
-.foot { margin-top: 22px; text-align: center; font-family: var(--pixel); font-size: 7px; color: #5f4a91; letter-spacing: 1px; }
+.foot { margin-top: 22px; text-align: center; font-family: var(--pixel); font-size: 10px; color: var(--dim); letter-spacing: 1px; line-height: 1.6; }
 
 @media (max-width: 400px) {
   .brand h1 { font-size: 14px; }
@@ -338,7 +338,7 @@ button, input { font: inherit; color: inherit; }
   .scene { height: 230px; --tile: 42px; }
   .master { width: 90px; height: 120px; }
   .cloud { width: 84px; }
-  .bubble { right: calc(3% + 88px); font-size: 17px; }
+  .bubble { right: calc(3% + 88px); font-size: 17px; top: 68px; max-width: calc(97% - 88px - 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -352,7 +352,7 @@ button, input { font: inherit; color: inherit; }
 .menu .mode small b { color: var(--cyan); font-weight: normal; }
 .zap-word { color: var(--cyan); text-shadow: 0 0 8px rgba(94,231,255,.7); }
 .new-best { display: block; width: max-content; margin: 0 auto 12px; font-family: var(--pixel); font-size: 11px; color: var(--black); background: var(--cyan); padding: 8px 10px 6px; animation: tilepulse 0.6s steps(2) infinite; }
-.stage-head .menu-link { background: none; border: 0; color: var(--dim); font-family: var(--pixel); font-size: 9px; cursor: pointer; padding: 0; }
+.stage-head .menu-link { background: none; border: 0; color: var(--dim); font-family: var(--pixel); font-size: 10px; cursor: pointer; padding: 14px 12px; margin: -14px -12px; min-height: 44px; }
 
 /* ---------- round timer ---------- */
 .timer { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -364,8 +364,47 @@ button, input { font: inherit; color: inherit; }
 @keyframes lowpulse { 50% { background: #ffd0d5; } }
 
 /* ---------- did you mean ---------- */
+/* ---------- did you mean ---------- */
 .feedback.suggest { color: var(--ink); }
-.feedback.suggest b { color: var(--gold); }
+.feedback.suggest b { color: var(--gold); font-weight: normal; }
+.feedback .sug-q { display: block; }
 .suggest-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.px-btn.small { font-size: 10px; padding: 10px 12px; min-height: 40px; }
-.px-btn.ghost { background: var(--panel2); color: var(--ink); box-shadow: inset 0 0 0 var(--px) var(--black), inset var(--px) var(--px) 0 #6a4bc0; }
+.suggest-row .px-btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.5; }
+.sug-hint { display: block; font-size: 18px; color: var(--dim); margin-top: 6px; }
+.sug-hint:empty { display: none; }
+.px-btn.small { font-size: 11px; padding: 12px 14px 10px; min-height: 44px; }
+
+/* ---------- accessibility ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* clip-path cuts off outlines outside the box, so the focus ring sits inside the bevel */
+.px-btn:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+.menu-link:focus-visible, .skip-btn:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.skip-btn { background: none; border: 0; color: var(--dim); font-family: var(--pixel); font-size: 10px; cursor: pointer; padding: 14px 12px; margin: -14px -12px; min-height: 44px; }
+
+/* ---------- the round card ---------- */
+.round-box .threat { margin: 12px 0 0; }
+.timer-track i { transform-origin: left center; }
+.timer-num { min-width: 48px; transform-origin: right center; }
+.timer.low .timer-num { animation-name: bumpsmall; }
+@keyframes bumpsmall { 40% { transform: scale(1.35); color: #fff; } }
+.prompt.slam { animation: slam .8s steps(8) both; }
+@keyframes slam {
+  0% { transform: translateY(-36px) scale(1.3); opacity: 0; }
+  40% { transform: translateY(4px) scale(1); opacity: 1; }
+  60% { transform: translateY(-3px); }
+  80%, 100% { transform: none; opacity: 1; }
+}
+.prediction { text-align: center; font-size: 19px; color: var(--dim); margin: -4px 0 14px; }
+.prediction b { color: var(--cyan); font-weight: normal; }
+.recap .honour { color: var(--dim); font-size: 16px; }
+.leave-text { font-size: 20px; color: var(--dim); }
+.leave-text b { color: var(--gold); font-weight: normal; }
+
+/* ---------- the wizard's charge-up countdown, and his power phases every 5 rounds ---------- */
+.master.charging { filter: drop-shadow(0 0 8px rgba(94,231,255,.75)); }
+.master.charging .orb { animation: orbflash .25s steps(2) infinite; }
+.master.raise .staff { transform: translateY(-5px); }
+.master[data-phase="1"] svg { filter: drop-shadow(0 0 4px rgba(94,231,255,.85)); }
+.master[data-phase="2"] svg { filter: drop-shadow(0 0 5px rgba(255,205,60,.9)); }
+.master[data-phase="3"] svg { filter: drop-shadow(0 0 6px rgba(255,77,94,.95)); }
+.master[data-phase="4"] svg { filter: drop-shadow(0 0 7px rgba(167,139,250,1)) drop-shadow(0 0 2px #fff); }

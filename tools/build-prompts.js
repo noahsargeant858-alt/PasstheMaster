@@ -19,14 +19,20 @@ function emit(cats) {
     " * and the list IS the full set, so nothing needs judging.\n *\n" +
     " * \"Main name|alias|alias\". `traps` get a custom roast instead of a plain \"not valid\".\n" +
     " * `exact: true` turns off typo suggestions (short words, rhymes). `day: \"YYYY-MM-DD\"` makes a\n" +
-    " * prompt open that day's Daily Run (fresh prompts land here every night), after which it joins Survival.\n */\n" +
+    " * prompt open that day's Daily Run (fresh prompts land here every night), after which it joins Survival.\n" +
+    " * `rule: {re, text}` is a hard pattern every answer must match (checked on the answer with spaces and\n" +
+    " * punctuation stripped, e.g. \"a$\" for \"ends with A\"). `fit` lists words a real answer's Wikipedia\n" +
+    " * summary should mention (\"dinosaur\", \"theropod\"...), used to sanity-check answers when there's no spellbook.\n */\n" +
     "(function (root) {\n  \"use strict\";\n\n  var CATEGORIES = [");
   cats.forEach(function (c, i) {
     var head = "    { id: " + q(c.id) + ", emoji: " + q(c.emoji) + ", prompt: " + q(c.prompt);
     if (c.day) head += ", day: " + q(c.day);
     if (c.closed) head += ", closed: true";
     if (c.exact) head += ", exact: true";
-    var s = head + ",\n      answers: [\n" + wrap(c.answers, "        ") + "\n      ]";
+    var s = head;
+    if (c.rule) s += ",\n      rule: { re: " + q(c.rule.re) + ", text: " + q(c.rule.text) + " }";
+    if (c.fit && c.fit.length) s += ",\n      fit: [\n" + wrap(c.fit, "        ") + "\n      ]";
+    s += ",\n      answers: [\n" + wrap(c.answers, "        ") + "\n      ]";
     if (c.traps && Object.keys(c.traps).length) {
       s += ",\n      traps: {\n" + Object.keys(c.traps).map(function (k) { return "        " + q(k) + ": " + q(c.traps[k]); }).join(",\n") + "\n      }";
     }
